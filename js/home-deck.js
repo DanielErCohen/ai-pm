@@ -1,5 +1,6 @@
 /* Home page: the three tool cards in the hero flip, one at a time, through every tool.
    Without JavaScript, or with reduced motion, the first three cards stay as they are.
+   Each change fades out, swaps the text and fades in with an 8 px slide (140 ms each way).
    The cards pause while a pointer or the keyboard is on them, and while the tab is hidden. */
 (function () {
   var deck = document.querySelector('.home-hero .deck');
@@ -45,8 +46,8 @@
       fill(card, tools[i]);
       card.classList.remove('flip-out');
       card.classList.add('flip-in');
-      setTimeout(function () { card.classList.remove('flip-in'); }, 360);
-    }, 208);
+      setTimeout(function () { card.classList.remove('flip-in'); }, 140);
+    }, 140);
   }
   deck.addEventListener('mouseenter', function () { hover = true; });
   deck.addEventListener('mouseleave', function () { hover = false; });

@@ -89,3 +89,15 @@ Eleven of the twelve tool pages follow one order: header (eyebrow, h1, one-sente
 - Reduced motion: transitions and animations are off, pseudo-elements included, and smooth scrolling falls back to instant.
 - Anchor targets clear the sticky header with `scroll-margin-top` (84px, 96px on phones). Do not add `scroll-padding` on `html`: the two offsets add up.
 - Change a token or component here first, then in `style.css`, then on the pages.
+
+## Motion
+
+Five effects, nothing else. Each is off under `prefers-reduced-motion: reduce` and leaves the page whole without JavaScript or without browser support.
+
+- **Home hero cards** (`js/home-deck.js`, `.flip-out`, `.flip-in`): the old card fades out and moves up 8 px, the text swaps, the new card fades in from 8 px below, 140 ms each way, `cubic-bezier(.2,.8,.2,1)`, no overshoot. A card changes every 2.08 s; hover and focus pause it; there is no pause button.
+- **Page fade** (`@view-transition`): 200 ms between pages in browsers that support it. No `view-transition-name` on any element: a name repeated on a page breaks the transition.
+- **Disclosures**: every `details` opens and closes with a 220 ms height transition (`interpolate-size: allow-keywords`, `::details-content`). A link target inside a closed panel opens it at once so the page scrolls to the right place. Older browsers open at once.
+- **Toolkit filter**: the card update runs inside `document.startViewTransition()` when it exists, so the page cross-fades 200 ms; otherwise it updates at once.
+- **Nine-step ring**: the side panel fades in over 160 ms when a step is picked (`.rp-in`).
+
+Not used: fade-in on scroll, parallax, motion on code blocks, counters. Hover and focus changes stay at 120 to 150 ms.
