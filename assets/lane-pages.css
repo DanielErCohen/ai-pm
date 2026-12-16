@@ -35,3 +35,13 @@
 .lim{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95rem;background:var(--surface)}
 .lim th,.lim td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .lim thead th{font:700 .85rem var(--sans);letter-spacing:.04em;text-transform:uppercase;background:#FBFAF6}
+
+/* Three-step strip */
+.steps3{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:none}
+.steps3 li{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin:0}
+.steps3 li+li::before{content:"\2192";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;line-height:22px;text-align:center;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:.9rem;z-index:1}
+.steps3 .n{display:inline-block;font:700 .8rem var(--sans);color:var(--muted);letter-spacing:.06em}
+.steps3 h3{margin:2px 0 6px;font-size:1.05rem}
+.steps3 p{margin:0;font-size:.95rem}
+.steps-note{margin:10px 0 0;font-size:.92rem;color:var(--muted);max-width:46em}
+@media (max-width:760px){.steps3{grid-template-columns:1fr}.steps3 li+li::before{content:"\2193";left:50%;top:-12px}}
