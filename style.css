@@ -1236,3 +1236,114 @@ footer.site .small{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;m
 }
 @media (max-width:380px){nav.main a[aria-current="page"]::after,nav.main a[aria-current="true"]::after{left:4px;right:4px}}
 @media (max-width:340px){nav.main a[aria-current="page"]::after,nav.main a[aria-current="true"]::after{left:3px;right:3px}}
+
+/* Structure and page rules, folded from assets/lane-structure.css and assets/lane-pages.css */
+@media (max-width:700px){
+  .home-hero{padding:24px 0 20px}
+  .home-hero .eyebrow{margin-bottom:6px}
+  .home-hero h1{font-size:1.9rem;margin-bottom:10px}
+  .home-hero .lede{font-size:1.05rem;margin-bottom:10px}
+  .home-hero .invite{font-size:.95rem;margin-bottom:14px}
+  .home-hero .cta{gap:8px;margin-bottom:6px}
+  .home-hero .cta .btn{flex:1 1 40%;justify-content:center;padding-left:12px;padding-right:12px;white-space:nowrap}
+  .home-hero .deck-intro{margin-top:8px}
+  .home-hero .deck-intro p{display:none}
+}
+
+/* Toolkit index: the two controls above the tiles. Closed, each reads as a button with an icon and a chevron;
+   open, it becomes a white panel that spans the row. Side by side from 641 px, stacked on phones. */
+details.finder{max-width:none;margin:0 0 12px}
+details.finder>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;background:#fff;border:1px solid var(--control,#8C8577);border-radius:12px;box-shadow:var(--sh-1);color:var(--ink);font:600 1rem/1.3 var(--sans)}
+details.finder>summary::before{content:"";flex:none;width:18px;height:18px;background:var(--accent);-webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat}
+details.finder>summary::after{margin-left:auto;flex:none;color:var(--ink)}
+details.finder>summary:hover{border-color:var(--ink)}
+details.finder:not(.filters-panel){--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1.2'/%3E%3Ccircle cx='4.5' cy='12' r='1.2'/%3E%3Ccircle cx='4.5' cy='18' r='1.2'/%3E%3C/svg%3E")}
+details.filters-panel{--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3E%3Ccircle cx='16' cy='6' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E")}
+/* a filter is on while the panel is closed: the control shows it */
+details.filters-panel:not([open]):has(button.chip[aria-pressed="true"])>summary{border-color:var(--accent);background:#EDF4F2;box-shadow:inset 0 0 0 1px var(--accent)}
+details.finder[open]{background:#fff;border-radius:14px;box-shadow:var(--sh-1),0 0 0 1px var(--control,#8C8577);padding:0 16px 6px}
+details.finder[open]>summary{border:0;box-shadow:none;background:none;border-radius:0;padding:0;border-bottom:1px solid var(--hair)}
+details.finder .pick-list{margin:12px 0 10px;padding-left:1.2em}
+details.finder .filters{margin:8px 0 4px;padding:0;background:none;box-shadow:none;border-radius:0}
+details.finder .filter-status{margin:4px 0 8px}
+@media (min-width:641px){
+  details.finder{display:inline-block;vertical-align:top;margin:0 10px 12px 0}
+  details.finder[open]{display:block;margin-right:0}
+}
+@media (scripting:none){details.filters-panel{display:none}}
+@media (max-width:700px){.pagehead.s-toolkit{padding:28px 0 20px}}
+@media (max-width:640px){details.finder{margin-bottom:10px}}
+
+
+/* Nine steps: the two-repo drawing, two white surfaces */
+.repo-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 14px}
+.repo-box{background:#fff;border-radius:var(--rb,18px);box-shadow:var(--sh-1),0 0 0 1px var(--hair);padding:20px 22px}
+.repo-box h3{margin:0 0 6px;font-size:1.1rem}
+.repo-box p{margin:0 0 10px}
+.repo-box code{display:inline-block;border:1px dashed var(--control,#8C8577);border-radius:6px;padding:2px 8px}
+table.tech td,table.tech th{vertical-align:top}
+@media (max-width:700px){.repo-pair{grid-template-columns:1fr}}
+table.tech td:nth-child(2){white-space:nowrap}
+
+/* Fun stuff: the folder tree */
+.sb-tree{max-width:420px;margin:0 0 18px}
+.sb-tree .pj-vis{--sc:var(--c-method);height:auto;padding:0;border:0;background:none;overflow:visible;margin:0}
+.sb-tree .pj-vis .browser{border-radius:12px;border:0;box-shadow:var(--sh-2),0 0 0 1px var(--hair)}
+
+/* Lane Pages: layout and new elements only. Surfaces follow Look B (white, soft shadow, hairline ring), no stripes. */
+
+/* Parapet chart */
+.pp-fig{margin:14px 0 20px;padding:20px 22px 14px;background:#fff;border-radius:var(--rb,18px);box-shadow:var(--sh-1),0 0 0 1px var(--hair)}
+.pp-chart{display:block;width:100%;max-width:720px;height:auto}
+.pp-chart text{font-family:var(--sans);fill:#454C50}
+.pp-fig figcaption{max-width:46em;font-size:.9rem;color:var(--muted);margin-top:8px}
+.evals .thr div{border:0}
+.evals .pp-fig{overflow:visible}
+.evals .pp-fig::before{content:none;display:none}
+.evals .pp-fig svg.pp-chart{min-width:0}
+.evals .pp-fig figcaption{font-size:.9rem}
+
+/* Skills: Start here tiles */
+body .skill-tiles{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .skill-tile{border:0;border-radius:var(--rb,18px);background:#fff;box-shadow:var(--sh-1),0 0 0 1px var(--hair);padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+body .skill-tile h3{margin:0;font:700 1.05rem var(--mono);overflow-wrap:anywhere}
+body .skill-tile p{margin:0;font-size:.97rem}
+body .skill-tile .tile-note{font-size:.9rem;color:var(--muted)}
+body .skill-tile .copy{margin-top:2px}
+body .tile-prompt,body .tile-install{width:100%}
+body .tile-prompt summary,body .tile-install summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--accent)}
+body .tile-prompt pre{margin:0 0 4px;padding:12px 14px;border:0;border-radius:10px;background:#F6F3ED;white-space:pre-wrap;overflow-wrap:anywhere;font:.82rem/1.5 var(--mono);max-height:22em;overflow:auto}
+body .tile-install{margin-top:10px}
+@media (max-width:640px){body .skill-tiles{grid-template-columns:1fr}}
+
+/* Work task board: picture in the See it first row, limits table */
+body .wtb-see{display:flex;gap:16px;align-items:flex-start}
+body .wtb-thumb{flex:0 0 240px;display:block}
+body .wtb-thumb img{display:block;width:100%;height:auto;border:0;border-radius:10px;box-shadow:var(--sh-1),0 0 0 1px var(--hair)}
+@media (max-width:640px){body .wtb-see{flex-direction:column}body .wtb-thumb{flex:none;width:100%}}
+body .lim-h{margin:48px 0 10px}
+body .lim-wrap~.note-list{margin-top:4px}
+body .lim-lead{max-width:46em}
+body .lim-wrap{margin:12px 0 16px}
+body .lim{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.95rem;background:#fff;border-radius:14px;box-shadow:var(--sh-1),0 0 0 1px var(--hair);overflow:hidden}
+body .lim th,body .lim td{border:0;border-bottom:1px solid var(--hair);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+body .lim thead th{font:650 .875rem var(--sans);background:#F6F3ED}
+body .lim th+th,body .lim td+td{border-left:1px solid var(--hair)}
+body .lim tbody tr:last-child td{border-bottom:0}
+
+/* Three-step strip */
+body .steps3{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:none}
+body .steps3 li{position:relative;border:0;border-radius:var(--rb,18px);background:#fff;box-shadow:var(--sh-1),0 0 0 1px var(--hair);padding:18px 20px;margin:0}
+body .steps3 li+li::before{content:"\2192";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;line-height:22px;text-align:center;border-radius:50%;background:#fff;border:0;box-shadow:var(--sh-1),0 0 0 1px var(--hair);font-size:.9rem;z-index:1}
+body .steps3 .n{display:inline-block;font:650 .875rem var(--sans);color:var(--muted);letter-spacing:0}
+body .steps3 h3{margin:2px 0 6px;font-size:1.05rem}
+body .steps3 p{margin:0;font-size:.95rem}
+body .steps-note{margin:10px 0 0;font-size:.92rem;color:var(--muted);max-width:46em}
+@media (max-width:760px){body .steps3{grid-template-columns:1fr}body .steps3 li+li::before{content:"\2193";left:50%;top:-12px}}
+
+/* Sparktale: one screenshot at full content width, phone version below 641 px */
+.sp-shot{margin:0}
+.sp-shot{padding:28px 28px 0;background:linear-gradient(180deg,#FBF9F5,#F2EEE6);border-radius:var(--rb,18px);box-shadow:0 0 0 1px var(--hair);overflow:hidden}
+.sp-shot img{display:block;width:100%;height:auto;border:0;border-radius:12px 12px 0 0;box-shadow:var(--sh-2),0 0 0 1px var(--hair)}
+.sp-shot figcaption{margin:0 -28px;padding:12px 28px 14px;background:#fff;border-top:1px solid var(--hair);font-size:.9rem;color:var(--muted)}
+@media (max-width:640px){.sp-shot{padding:16px 16px 0}.sp-shot figcaption{margin:0 -16px;padding:10px 16px 12px}}
