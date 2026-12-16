@@ -34,7 +34,7 @@ The look lives in the last block of `style.css` ("Look B") and of `assets/artifa
 
 One header per page. Three variants share the eyebrow, h1, lede and actions:
 
-- **Hero** (Home, About): one soft amber wash in the top right, no circles. Home sets the text beside the Work task board picture (`.hero-shot`, below) with the three tool cards in a row underneath; on phones the picture follows the buttons and sits in the first screen. About sets the portrait in a white 6px ring with a deep shadow.
+- **Hero** (Home, About): one soft amber wash in the top right, no circles. Home sets the text beside the Work task board picture (`.hero-shot`, below) with the three tool cards in a row underneath; on phones the picture is hidden so the first tool card shows in the 390 by 664 first screen. About sets the portrait in a white 6px ring with a deep shadow.
 - **Landing** (`.pagehead` with a section class; Toolkit, Projects, How I work, Fun stuff, imprint, 404): the same wash, 72px above and 56px below (44 and 36 on phones). No breadcrumb.
 - **Detail** (`.pagehead.detail`; projects, Habits and principles; tool pages use `.artifact .intro`, styled the same): a plain breadcrumb line above (`Section / Page`), no wash. The eyebrow names the kind of page: the tool category, "Side project", "How I work".
 
@@ -76,7 +76,7 @@ Eleven of the twelve tool pages follow one order: header (eyebrow, h1, one-sente
 - **Tables** (`table.where`, `.lim`): white surface with a hairline ring and 14px corners, hairline rows, sentence-case headers on a light paper row.
 - **Code and prompts:** dark `.codeblock` with a 13 to 14px sentence-case caption in amber text and one amber copy button, 44px high.
 - **Pictures:**
-  - Home hero (`.hero-shot`): the top of the made-up Work task board in a window frame (three grey dots on a light bar), linked to the tool page. It sits inside its 400px column on desktop (440px on tablets, full width on phones). `assets/screens/work-task-board-hero.webp` (780 by 960, 51 KB) with `work-task-board-hero-phone.webp` (600 by 738, 40 KB) below 641px.
+  - Home hero (`.hero-shot`): the top of the made-up Work task board in a window frame (three grey dots on a light bar), linked to the tool page. It sits inside its 400px column on desktop (440px on tablets, hidden on phones). `<picture>` with `assets/screens/work-task-board-hero.webp` (780 by 960, 51 KB) and `work-task-board-hero-phone.webp` (600 by 738) as sources, and `work-task-board-hero.jpg` (86 KB) as the fallback `img`.
   - Project cards: a 300px paper stage (220 on phones) holding the screenshot in a window frame or a drawn mockup. Sparktale uses the Dec '26 landing shot, phone version below 641px.
   - Sparktale page (`.sp-shot`): the shot on a paper stage with the caption in a white strip under it; one frame, no second border.
   - Folder trees (`.tree`): ink folder names, each PARA folder led by one dot in its colour.

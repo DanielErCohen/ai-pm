@@ -1215,9 +1215,7 @@ footer.site .small{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;m
   .sec{padding:56px 0}
   .home-hero .wrap{gap:24px}
   .hero .cta{gap:10px}
-  .hero-shot{max-width:none;padding-top:22px;border-radius:12px}
-  .hero-shot::before{height:22px}
-  .hero-shot::after{top:8px;left:11px;width:6px;height:6px;box-shadow:11px 0 0 #D6D1C7,22px 0 0 #D6D1C7}
+  .hero-shot{display:none}
   .pagehead:not(.detail){padding:44px 0 36px}
   .pagehead.s-toolkit+.sec{padding-top:24px}
   .pagehead:not(.detail) h1{font-size:2.4rem}
