@@ -958,3 +958,275 @@ html{interpolate-size:allow-keywords}
   @view-transition{navigation:none}
   details::details-content{transition:none!important}
 }
+/* an open disclosure keeps the focus rings of what it holds: the clip that animates the height leaves room for a 3 px ring at 3 px offset */
+details[open]::details-content{overflow-clip-margin:8px}
+
+/* ==========================================================================
+   Look B: surfaces and soft light (DESIGN.md, "The look").
+   Cards are white surfaces lifted by a soft shadow, not outlined; sections alternate paper and a deeper paper band.
+   Category colour appears once per card, status as a dot, teal only for links and actions.
+   Only Start here keeps a coloured edge. This block sits last so it wins over the older rules above it.
+   ========================================================================== */
+:root{
+  --band:#EFE9DE; --hair:rgba(31,42,46,.08); --control:#8C8577; --body2:#4A5357;
+  --sh-1:0 1px 2px rgba(31,42,46,.05),0 2px 8px -2px rgba(31,42,46,.06);
+  --sh-2:0 1px 2px rgba(31,42,46,.05),0 14px 36px -14px rgba(31,42,46,.22);
+  --sh-3:0 2px 4px rgba(31,42,46,.05),0 30px 60px -24px rgba(31,42,46,.32);
+  --rb:18px;
+}
+/* type */
+h1{letter-spacing:-.018em;line-height:1.1}
+h2{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.015em;line-height:1.15}
+.lede{color:#3A4549}
+.eyebrow{letter-spacing:.11em;font-size:.75rem}
+.sec-head{margin-bottom:36px}
+.sec-head p:not(.eyebrow){color:var(--body2);font-size:1.1rem;max-width:40em}
+
+/* header: quiet, the current section underlined in ink */
+header.site{background:rgba(247,244,238,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom-color:var(--hair)}
+nav.main a{font-weight:500;color:#3A4549;border-radius:10px;position:relative}
+nav.main a:hover{background:rgba(31,42,46,.06);color:var(--ink)}
+nav.main a[aria-current="page"],nav.main a[aria-current="true"]{background:none;color:var(--ink);font-weight:700}
+nav.main a[aria-current="page"]::after,nav.main a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--ink)}
+
+/* links: teal and underlined in text; a heavier underline on hover */
+main p a:not(.btn):not(.button),main li a:not(.btn):not(.chip):not(.button),main dd a{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+main p a:not(.btn):not(.button):hover,main li a:not(.btn):not(.chip):not(.button):hover,main dd a:hover{text-decoration-thickness:2px;text-decoration-color:currentColor}
+
+/* buttons: one filled teal primary per view, a white secondary with a 1 px border, text links for the rest */
+.btn{border:1px solid var(--control);font-weight:650;box-shadow:var(--sh-1);transition:background .12s,border-color .12s}
+.btn:hover{transform:none;background:#fff;border-color:var(--ink);color:var(--ink)}
+.btn.primary{border-color:var(--accent);box-shadow:0 1px 2px rgba(15,110,110,.25),0 8px 20px -8px rgba(15,110,110,.55)}
+.btn.primary:hover{background:#0A5A5A;border-color:#0A5A5A;color:#fff}
+.btn.sm{font-weight:600}
+
+/* no decorative circles; landing heads get one soft wash of light */
+.hero::before,.hero::after,.about-hero::before,.about-hero::after,.pagehead::before,.home-hero .deck::before{content:none;display:none}
+.hero,.about-hero,.pagehead:not(.detail){background:radial-gradient(1000px 460px at 90% -18%,rgba(232,163,61,.15),transparent 64%)}
+.pagehead:not(.detail){padding:72px 0 56px}
+.pagehead:not(.detail) h1{font-size:clamp(2.4rem,5.4vw,4rem)}
+.pagehead:not(.detail) .lede{font-size:1.25rem;max-width:36em}
+
+/* sections: paper and a deeper band, no rules */
+.sec{padding:80px 0}
+.sec.alt{background:var(--band);border:0}
+.sec.alt+.sec.alt{background:var(--bg)} /* two banded sections in a row: the second goes back to paper so the bands keep alternating */
+[data-filter-grid]~details.terms{margin-top:28px}
+
+/* ---------- home hero: text beside a real product, three tools below ---------- */
+.home-hero{padding:64px 0 64px}
+.home-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,400px);grid-template-areas:"text shot" "deck deck";gap:48px 64px;align-items:center}
+.home-hero .wrap>div:first-child{grid-area:text}
+.home-hero h1{font-size:clamp(2.2rem,4.1vw,3.1rem)}
+.hero h1 mark{background:linear-gradient(transparent 68%,rgba(232,163,61,.55) 68%)}
+.hero .invite{border-left:0;padding-left:0;color:var(--ink);font-weight:500}
+.hero .invite a{color:var(--accent);font-weight:650}
+/* the Work task board sample in a window frame, inside the column, linking to its page */
+.hero-shot{grid-area:shot;display:block;position:relative;width:100%;border-radius:14px;background:#fff;box-shadow:var(--sh-3),0 0 0 1px var(--hair);overflow:hidden;padding-top:30px;transition:box-shadow .15s}
+.hero-shot::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:#F3F1EC;border-bottom:1px solid var(--hair)}
+.hero-shot::after{content:"";position:absolute;left:14px;top:11px;width:8px;height:8px;border-radius:50%;background:#D6D1C7;box-shadow:14px 0 0 #D6D1C7,28px 0 0 #D6D1C7}
+.hero-shot img{display:block;width:100%;height:auto}
+.hero-shot:hover{box-shadow:0 2px 4px rgba(31,42,46,.06),0 36px 70px -24px rgba(31,42,46,.4),0 0 0 1px rgba(31,42,46,.14)}
+.hero-shot:focus-visible{outline-offset:4px;border-radius:14px}
+.home-hero .deck{grid-area:deck;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0;max-width:none}
+.home-hero .deck .card,.home-hero .deck .d1,.home-hero .deck .d2,.home-hero .deck .d3{transform:none;margin:0;width:auto;background:#fff;border:0;border-radius:var(--rb);box-shadow:var(--sh-2)}
+.home-hero .deck .card:hover{transform:none;box-shadow:var(--sh-3)}
+.home-hero .deck .card:focus-within{box-shadow:0 0 0 3px var(--ink),var(--sh-2)}
+.deck .card .ch{background:none;color:var(--cc);text-transform:none;letter-spacing:0;font:650 .875rem/1.3 var(--sans);padding:20px 22px 0}
+.deck .card .cb{padding:6px 22px 20px}
+.deck .card h3{font-size:1.3rem}
+.deck .card h3 a::after{border-radius:var(--rb)}
+.deck .card p{color:var(--body2)}
+.deck .card .badge{border:0;background:none;padding:0;font:400 .875rem/1.3 var(--sans);color:var(--muted);white-space:normal}
+.deck .card .more{color:var(--accent)}
+.deck-intro{grid-column:1/-1}
+
+/* ---------- cards everywhere: surfaces with soft light, no stripes, no tints ---------- */
+.tile,.pj,.pcard,.person,.pn-card,.pn-card.next,.story-card,.trycard,.stepcard,.ring-panel,.qa li,.evals .thr div,.facts div,.facts.glance div,.pq,.pverdict,.evals .vd,.setting,.rules li,.fun-demo,.reading-card,.adapt,.plain-card,.evals figure{border:0;border-radius:var(--rb);background:#fff;box-shadow:var(--sh-1),0 0 0 1px var(--hair)}
+.tile,.pj,.story-card,.journey-cards .pcard{box-shadow:var(--sh-2)}
+.pn-card:hover,.pn-card.plain-card:hover{background:#fff;box-shadow:var(--sh-2),0 0 0 1px rgba(31,42,46,.16)}
+.pn-card .dir,.facts dt,.qa dt,.gl dt,.scope .lab,.pq .lab,.pj-tools .lbl,.improves .lab,.ring-panel .rp-ph,.rp-lab,.ring-panel .rp-lab,details.stepcard .sm-ph,.whyline-k,.codeblock .cb-cap,.filter-row .lab,.tile .needs-k{text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:650}
+.codeblock .cb-cap{font-weight:600;color:#E8C98A}
+.whyline-k{opacity:1;color:inherit}
+.journey-cards .pcard{background:#fff;padding:18px 26px 26px}
+.journey-art span{transform:none;border:0;padding:0;color:var(--muted);font-weight:600;font-size:.875rem}
+.journey-stops b{background:#F1ECE2;color:var(--ink)}
+.journey-cards .shows{border-top-color:var(--hair)}
+.journey-cards>li+li .pcard::before{color:#9E968A}
+.pcard .where,.pcard .limit{border-top-color:var(--hair)}
+.pcard .where{margin-top:14px} /* the proof follows the text; spare height collects at the foot of the card, not in its middle */
+.stepcards .stepcard:target,.pcard:target,.person:target{box-shadow:0 0 0 3px var(--amber),var(--sh-2)}
+.mono{background:color-mix(in srgb,var(--cc) 14%,#fff);color:var(--cc)}
+
+/* home stories */
+.story-card{padding:0;display:flex;flex-direction:column}
+.story-vis picture,.pj-vis picture{display:contents}
+.story-vis{margin:0 0 22px;border-bottom:1px solid var(--hair);background:#F3F1EC;overflow:hidden;flex:none}
+.story-card>:not(.story-vis){margin-left:28px;margin-right:28px}
+.story-card>a:last-child{margin-top:auto;margin-bottom:28px;font-weight:650}
+.story-card .tag{background:none;padding:0;border-radius:0;font:600 .875rem/1.3 var(--sans);color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.story-card .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.story-card h3{margin:10px 28px 12px;font-size:1.55rem}
+@media(max-width:700px){.story-vis{margin:0 0 18px}.story-card>:not(.story-vis){margin-left:22px;margin-right:22px}.story-card h3{margin:10px 22px 12px}.story-card>a:last-child{margin-bottom:22px}}
+
+/* ---------- toolkit: a catalogue ---------- */
+.bento{gap:20px}
+.bento>li.w3{grid-column:span 4}
+.tile{padding:26px 26px 22px}
+.tile .top{gap:14px;margin-bottom:18px}
+.tile .ico{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--cc) 12%,#fff);color:var(--cc)}
+.tile .cat{text-transform:none;letter-spacing:0;font:500 .875rem var(--sans);color:var(--muted)}
+.tile h3{font-size:1.4rem;margin-bottom:8px}
+.tile .verb{color:var(--body2);margin-bottom:16px}
+.tile .tile-meta{margin:0 0 18px}
+.tile .foot{border-top:1px solid var(--hair);padding-top:14px;justify-content:flex-start;gap:6px 20px}
+.tile .more{color:var(--accent);font-weight:650}
+.tile:hover{box-shadow:var(--sh-3)}
+.tile:has(h3 a:focus-visible),.pj:has(h3 a:focus-visible){box-shadow:0 0 0 3px var(--ink),var(--sh-2)}
+/* filter panel: one white surface; chips are bordered pills, filled in ink when chosen */
+.filters{flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:16px;box-shadow:var(--sh-1),0 0 0 1px var(--hair);padding:10px 12px;margin-bottom:18px}
+.filter-row{gap:8px;padding:6px 0}
+.filter-row+.filter-row{border-top:1px solid var(--hair);padding-top:12px;margin-top:6px}
+.filter-row .lab{width:104px;color:var(--muted);font-weight:500;padding:0 8px 0 4px}
+button.chip{min-height:44px;border:1px solid var(--control);border-radius:99px;background:#fff;font:600 .92rem/1.2 var(--sans);padding:0 16px;color:var(--ink);box-shadow:none}
+button.chip::before{display:none}
+button.chip[class*="cat-"]::before{display:block;width:8px;height:8px}
+button.chip:hover{background:#F6F3ED;border-color:var(--ink)}
+button.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button.chip[aria-pressed="true"]::before{background:#fff}
+button.chip[aria-pressed="true"]::after{content:"";width:9px;height:5px;margin-left:2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+#filter-reset{box-shadow:none;border:0;background:none;color:var(--accent);padding:0 10px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#filter-reset:hover{text-decoration-thickness:2px}
+details.terms>summary{font-weight:600}
+
+/* ---------- projects ---------- */
+.cards{gap:24px}
+.pj-vis{height:300px;padding:28px 28px 0;border-bottom:1px solid var(--hair);background:linear-gradient(180deg,#FBF9F5,#F2EEE6)}
+.pj-vis .browser{box-shadow:var(--sh-2),0 0 0 1px var(--hair);border:0}
+.pj-vis .browser .body img.shot{height:262px;width:100%}
+.pj-vis .browser .body img.shot.sp{object-position:0 0}
+.pj-vis .phone{box-shadow:var(--sh-2)}
+.pj-body{padding:22px 28px 26px}
+.pj h3{font-size:1.55rem}
+.pj .top{gap:8px 14px}
+.pj .yrs{font-weight:500}
+.pj p{color:var(--body2)}
+.tool-links{font-size:.9375rem}
+.tool-links a{font-weight:500}
+.pj .live{font-weight:500;color:var(--muted)}
+.pj .live a{font-weight:600}
+.pj-cta{background:var(--ink);border:0;border-radius:var(--rb);padding:40px 36px;box-shadow:var(--sh-2)}
+.pj-cta h3{color:#fff;font-size:1.6rem}
+.pj-cta p{color:#D6D2C8}
+.pj-cta .btn{background:#fff;border-color:#fff;color:var(--ink);box-shadow:none}
+.pj-cta .btn:hover{background:#F3EFE7;border-color:#F3EFE7;color:var(--ink)}
+.pj-cta .btn:focus-visible{outline-color:#fff}
+.sb-feature{background:#fff;border-radius:24px;box-shadow:var(--sh-2);padding:48px;gap:48px;max-width:calc(var(--max) - 48px)}
+.sb-feature .sb-vis .pj-vis .browser{box-shadow:var(--sh-2),0 0 0 1px var(--hair);border:0;max-width:none}
+.sb-feature .tree pre{font-size:14px;line-height:1.55}
+.pagehead.s-projects+.sec{padding-top:8px}
+.pagehead.s-toolkit+.sec{padding-top:48px}
+@media(max-width:700px){.sb-feature{padding:26px 20px;border-radius:20px;margin:0 18px}}
+
+/* ---------- detail pages and tool pages ---------- */
+.pagehead.detail{padding:48px 0 40px}
+.crumbs{background:none;border-bottom:0}
+.crumbs ol{padding:18px 0 0;font-weight:500}
+.vt::before{background:#DED7CA}
+.vt li::before{border-color:var(--bg)}
+.sec.alt .vt li::before{border-color:var(--band)}
+.pcard .n,.trycard .n{color:var(--cc,var(--c-method))}
+.pverdict{padding:18px 22px;box-shadow:var(--sh-2),0 0 0 1px var(--hair)}
+.pverdict::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sc,var(--s-stopped));margin-right:10px;vertical-align:.12em}
+.pq{padding:22px 26px}
+.evals .vd{padding:18px 22px}
+.evals .thr div{padding:14px 16px}
+.evals figure{padding:18px 18px 10px}
+.facts div{padding:14px 16px}
+.mock-row{background:none;border:0;padding:8px 0}
+.para-folder{box-shadow:none}
+/* tables: a white surface, one hairline per row, sentence-case headers */
+table.where{border:0;border-radius:14px;box-shadow:var(--sh-1),0 0 0 1px var(--hair);border-collapse:separate;border-spacing:0}
+table.where th,table.where td{border-bottom:1px solid var(--hair)}
+table.where thead th{background:#F6F3ED;text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:650}
+/* install tabs: a quiet segmented row above a white panel */
+.tab{border:1px solid transparent;border-bottom:0;background:transparent;color:var(--muted);font-weight:600}
+.tab:hover{color:var(--ink);background:rgba(31,42,46,.05)}
+.tab[aria-selected="true"]{background:#fff;border-color:var(--hair);color:var(--ink);box-shadow:0 -1px 0 var(--hair)}
+.tab[aria-selected="true"]::after{background:var(--cc,var(--accent));height:3px}
+.tabpanel{border:0;border-radius:0 14px 14px 14px;box-shadow:var(--sh-1),0 0 0 1px var(--hair)}
+.tab:focus-visible{outline-offset:-3px}
+/* chips that remain (step tags, project links on the nine-steps page): 1 px neutral border */
+.chip{border-width:1px;border-color:#D9D2C5;box-shadow:none}
+a.chip{border-color:var(--control)}
+a.chip:hover{background:#fff;border-color:var(--ink)}
+.chip.sm{border-width:1px}
+.improves .chip{background:#F6F3ED;border-color:transparent}
+/* nine steps: phase shown by the number and the phase line, never by a coloured edge */
+details.stepcard>summary:hover{background:#FBF9F5;border-radius:var(--rb)}
+details.stepcard[open]>summary:hover{border-radius:var(--rb) var(--rb) 0 0}
+details.stepcard .tog{border-width:1px;border-color:var(--control);color:var(--ink)}
+details.stepcard .step-body{border-top-color:var(--hair)}
+.ring-panel{padding:26px 28px}
+/* About: portrait without the orbit; plainer facts */
+.portrait .ring>*{display:none}
+.portrait img{width:78%;border:6px solid #fff;box-shadow:var(--sh-3)}
+.facts.glance dd{font:500 1rem/1.45 var(--sans)}
+/* Fun stuff */
+.fun-demo-head{background:#FBF9F5;border-bottom-color:var(--hair)}
+.fun-demo-head .badge{border-color:var(--control)}
+.reading-card{padding:20px 20px 18px}
+.reading-card .reading-state{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;font-weight:650}
+.reading-card .reading-state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.reading-card .reading-state{color:var(--ink)}
+.reading-category{color:var(--muted);font-size:.875rem}
+.forte-note{background:#fff;border:0;border-radius:24px;box-shadow:var(--sh-2)}
+.book-pair>div{box-shadow:0 14px 26px -12px rgba(31,42,46,.45);transform:rotate(-4deg)}
+.book-pair>div+div{box-shadow:0 14px 26px -12px rgba(31,42,46,.45);transform:rotate(5deg)}
+.professional-reading{border:0;border-radius:var(--rb);box-shadow:var(--sh-1),0 0 0 1px var(--hair)}
+.kart-anim,.kart-still img{box-shadow:var(--sh-2),0 0 0 1px var(--hair);border-radius:4px}
+/* tree drawings (projects index, Fun stuff): the folder names stay ink, the PARA folders carry one dot each */
+.tree pre .f1,.tree pre .f2,.tree pre .f3,.tree pre .f4,.tree pre .f5{color:var(--ink)}
+.tree pre [class^="f"]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:.1em}
+.tree pre .f1::before{background:var(--c-setup)}.tree pre .f2::before{background:var(--c-method)}.tree pre .f3::before{background:var(--c-skills)}.tree pre .f4::before{background:var(--c-builds)}.tree pre .f5::before{background:var(--s-archived)}
+
+/* footer: two quiet groups, regular weight, underline on hover */
+footer.site{padding:64px 0 40px}
+footer.site a{color:#F3E2C0}
+footer.site ul{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px 48px;font-weight:400}
+footer.site ul a{color:#E9E4DA;text-decoration:none}
+footer.site ul a:hover{color:#fff;text-decoration:underline}
+footer.site .small{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;margin-top:28px}
+
+@media (max-width:980px){
+  .home-hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "shot" "deck";gap:32px}
+  .home-hero .deck{grid-template-columns:minmax(0,1fr);max-width:none}
+  .hero-shot{max-width:440px}
+  .bento>li.w3{grid-column:span 6}
+}
+@media (max-width:640px){
+  .sec{padding:56px 0}
+  .home-hero .wrap{gap:24px}
+  .hero .cta{gap:10px}
+  .hero-shot{max-width:none;padding-top:22px;border-radius:12px}
+  .hero-shot::before{height:22px}
+  .hero-shot::after{top:8px;left:11px;width:6px;height:6px;box-shadow:11px 0 0 #D6D1C7,22px 0 0 #D6D1C7}
+  .pagehead:not(.detail){padding:44px 0 36px}
+  .pagehead.s-toolkit+.sec{padding-top:24px}
+  .pagehead:not(.detail) h1{font-size:2.4rem}
+  .pagehead:not(.detail) .lede{font-size:1.1rem}
+  .pagehead.detail{padding:32px 0 28px}
+  .bento>li.w3{grid-column:1/-1}
+  .filters{padding:8px 10px}
+  .filter-row .lab{width:100%;padding:4px 4px 2px}
+  .pj-vis{height:220px;padding:18px 18px 0}
+  .pj-vis .browser .body img.shot{height:190px}
+  .pj-body{padding:18px 20px 22px}
+  .pj-cta{padding:28px 22px}
+  .tile{padding:22px 20px 18px}
+  nav.main a[aria-current="page"]::after,nav.main a[aria-current="true"]::after{left:6px;right:6px;bottom:7px}
+  footer.site ul{gap:6px 32px}
+  footer.site ul a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:380px){nav.main a[aria-current="page"]::after,nav.main a[aria-current="true"]::after{left:4px;right:4px}}
+@media (max-width:340px){nav.main a[aria-current="page"]::after,nav.main a[aria-current="true"]::after{left:3px;right:3px}}

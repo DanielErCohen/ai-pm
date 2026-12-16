@@ -212,3 +212,32 @@
 .artifact-support>div>.whyline{max-width:1120px;margin:24px auto 0;padding:0 24px;box-sizing:border-box}
 .artifact-support>div>.whyline>summary,.artifact-support>div>.whyline>ul{max-width:46em}
 @media (max-width:640px){.artifact-support>div>.whyline{padding:0 18px}}
+/* Look B: tool pages follow the site's surfaces. Start here is the one card with a coloured edge (4 px); the preview is a lifted surface with a large picture. */
+.artifact .intro h1{font-size:clamp(2.3rem,4.8vw,3.6rem);letter-spacing:-.02em;line-height:1.08}
+.artifact .start{border:0;border-left:4px solid var(--cat,var(--accent));border-radius:var(--rb,18px);box-shadow:0 1px 2px rgba(31,42,46,.05),0 14px 36px -14px rgba(31,42,46,.22),0 0 0 1px rgba(31,42,46,.08);padding:28px 32px}
+.artifact .start-k{text-transform:none;letter-spacing:0;font:650 .9375rem/1.5 var(--sans);color:var(--ink)}
+.artifact .start-list li{border-top-color:rgba(31,42,46,.08);padding:16px 0}
+.artifact .start-pack{border-top-color:rgba(31,42,46,.08)}
+.artifact .demo{border:0;border-radius:var(--rb,18px);box-shadow:0 2px 4px rgba(31,42,46,.05),0 30px 60px -24px rgba(31,42,46,.32),0 0 0 1px rgba(31,42,46,.08)}
+.artifact .demo-head{background:#fff;border-bottom:1px solid rgba(31,42,46,.08)}
+.artifact .demo .panel{background:linear-gradient(180deg,#F3EFE7,#EAE4D8);padding:32px 32px 28px}
+.artifact .demo .shot-crop{border-radius:12px;box-shadow:0 1px 2px rgba(31,42,46,.06),0 18px 40px -16px rgba(31,42,46,.3),0 0 0 1px rgba(31,42,46,.08)}
+.artifact .demo .shot{border:0;border-radius:0}
+.artifact .panel .entry{border:0;border-radius:14px;box-shadow:0 1px 2px rgba(31,42,46,.05),0 0 0 1px rgba(31,42,46,.08)}
+/* buttons: one teal primary, white secondaries with a 1 px border (same as .btn on the site) */
+.artifact .start-t a.button,.artifact .start-pack a.button,.artifact .start-pack button.copy-prompt,.artifact .bottom-actions a.button,.artifact .bottom-actions button.copy-prompt,.artifact .actions a.button,.artifact .actions button.copy-prompt{border:1px solid var(--control,#8C8577);font-weight:650;box-shadow:0 1px 2px rgba(31,42,46,.05),0 2px 8px -2px rgba(31,42,46,.06)}
+.artifact .start-t a.button.primary,.artifact .start-pack a.button.primary,.artifact .start-pack button.copy-prompt.primary,.artifact .bottom-actions a.button.primary,.artifact .bottom-actions button.copy-prompt.primary,.artifact .actions a.button.primary,.artifact .actions button.copy-prompt.primary{border-color:var(--accent);box-shadow:0 1px 2px rgba(15,110,110,.25),0 8px 20px -8px rgba(15,110,110,.55)}
+.artifact .start-t a.button:not(.primary):hover,.artifact .start-pack a.button:not(.primary):hover,.artifact .start-pack button.copy-prompt:not(.primary):hover,.artifact .bottom-actions a.button:not(.primary):hover,.artifact .bottom-actions button.copy-prompt:not(.primary):hover,.artifact .actions a.button:not(.primary):hover,.artifact .actions button.copy-prompt:not(.primary):hover{background:#fff;border-color:var(--ink)}
+/* one focus ring for the whole site: 3 px ink at 3 px; white inside dark code blocks */
+.artifact button:focus-visible,.artifact a:focus-visible,.artifact input:focus-visible,.artifact textarea:focus-visible,.artifact summary:focus-visible,.artifact [tabindex]:focus-visible,.artifact-support summary:focus-visible,.artifact .demo-head button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.artifact .codeblock :focus-visible{outline-color:#fff}
+.artifact .tablist button:focus-visible{outline-offset:2px}
+.artifact .panel:focus-visible,.artifact .tscroll:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.artifact .codeblock .cb-cap{text-transform:none;letter-spacing:0;font-size:.8125rem;font-weight:600}
+.artifact .options,.artifact-support{border:0;background:#fff;box-shadow:0 1px 2px rgba(31,42,46,.05),0 2px 8px -2px rgba(31,42,46,.06),0 0 0 1px rgba(31,42,46,.08);border-radius:var(--rb,18px)}
+.artifact-support>div{border-top-color:rgba(31,42,46,.08)}
+.artifact .bottom-actions{border:0;background:none;box-shadow:none;padding:0}
+.artifact .preview-note.origin{margin-top:28px}
+.artifact .tablist{background:#F3F0EA;border-color:rgba(31,42,46,.08)}
+.artifact .tablist button[aria-selected=true]{color:var(--ink);border-color:rgba(31,42,46,.12)}
+@media (max-width:640px){.artifact .start{padding:20px 18px}.artifact .demo .panel{padding:16px 12px 18px}}
