@@ -45,3 +45,8 @@
 .steps3 p{margin:0;font-size:.95rem}
 .steps-note{margin:10px 0 0;font-size:.92rem;color:var(--muted);max-width:46em}
 @media (max-width:760px){.steps3{grid-template-columns:1fr}.steps3 li+li::before{content:"\2193";left:50%;top:-12px}}
+
+/* Sparktale: one screenshot at full content width, phone version below 641 px */
+.sp-shot{margin:0}
+.sp-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.sp-shot figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}
