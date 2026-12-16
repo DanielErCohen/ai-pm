@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Put the site's top bar on a demo page: the brand on the left, a "Back to" button on the right, frozen at the top.
 
-    python3 tools/demo-bar.py <demo index.html> <back link> <back label>
+    python3 tools/demo-bar.py <demo index.html> <back link> <back label> [--full-label]
+
+By default the button reads "Back" on phones and "Back to <label>" from 520 px up. With --full-label it reads
+"Back to <label>" at every width.
 
 Run it again after a demo is rebuilt; it replaces its own earlier bar. The bar goes right after <body>,
 or before the page's first element when the file has no <body> tag.
@@ -26,17 +29,20 @@ html{scroll-padding-top:72px}
 .site-bar a:focus-visible{outline:3px solid #0F6E6E;outline-offset:2px}
 @media (max-width:520px){.site-bar .in{min-height:60px;padding:8px 16px;gap:10px}.site-bar .brand{font-size:1.05rem;gap:8px}.site-bar .back{padding:0 16px}.site-bar .long{display:none}}
 </style>
-<div class="site-bar"><div class="in"><a class="brand" href="../../index.html"><span aria-hidden="true" class="dot"><i style="background:#0F6E6E"></i><i style="background:#2A5A8C"></i><i style="background:#7A3E6B"></i><i style="background:#4A6B23"></i><i style="background:#A4452C"></i><i style="background:#8A5A00"></i></span>Daniel Cohen</a><a class="back" href="__HREF__" aria-label="Back to __LABEL__"><span aria-hidden="true">&larr;&nbsp;</span>Back<span class="long">&nbsp;to __LABEL__</span></a></div></div>
+<div class="site-bar"><div class="in"><a class="brand" href="../../index.html"><span aria-hidden="true" class="dot"><i style="background:#0F6E6E"></i><i style="background:#2A5A8C"></i><i style="background:#7A3E6B"></i><i style="background:#4A6B23"></i><i style="background:#A4452C"></i><i style="background:#8A5A00"></i></span>Daniel Cohen</a><a class="back" href="__HREF__" aria-label="Back to __LABEL__"><span aria-hidden="true">&larr;&nbsp;</span>Back__TAIL__</a></div></div>
 """ + END
 
 
 def main():
-    if len(sys.argv) != 4:
+    args = [a for a in sys.argv[1:] if a != "--full-label"]
+    full = len(args) != len(sys.argv) - 1
+    if len(args) != 3:
         sys.exit(__doc__)
-    path, href, label = Path(sys.argv[1]), sys.argv[2], html.escape(sys.argv[3])
+    path, href, label = Path(args[0]), args[1], html.escape(args[2])
     page = path.read_text()
     page = re.sub(re.escape(START) + ".*?" + re.escape(END) + "\n?", "", page, flags=re.S)
-    bar = BAR.replace("__HREF__", html.escape(href)).replace("__LABEL__", label) + "\n"
+    tail = "&nbsp;to __LABEL__" if full else '<span class="long">&nbsp;to __LABEL__</span>'
+    bar = BAR.replace("__TAIL__", tail).replace("__HREF__", html.escape(href)).replace("__LABEL__", label) + "\n"
     m = re.search(r"<body[^>]*>\n?", page)
     if m:
         page = page[:m.end()] + bar + page[m.end():]

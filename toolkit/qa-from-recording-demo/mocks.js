@@ -47,13 +47,13 @@
     },
     /* Reminders: what the notification says */
     'o-names': function () {
-      return SB + '<div class="bd" style="gap:16px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">9:00</div><div class="nt"><div class="ap"></div><div><b>Sprig</b><span>Water 3 plants: Monstera, Fern, Basil</span></div><small>now</small></div></div>';
+      return SB.replace('9:41', '9:00') + '<div class="bd" style="gap:16px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">9:00</div><div class="nt"><div class="ap"></div><div><b>Sprig</b><span>Water 3 plants: Monstera, Fern, Basil</span></div><small>now</small></div></div>';
     },
     'o-rooms': function () {
-      return SB + '<div class="bd" style="gap:12px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">9:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, Kitchen</b><span>Monstera and Basil are due</span></div><small>now</small></div><div class="nt"><div class="ap"></div><div><b>Sprig, Hall</b><span>Fern is due</span></div><small>now</small></div></div>';
+      return SB.replace('9:41', '9:00') + '<div class="bd" style="gap:12px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">9:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, Kitchen</b><span>Monstera and Basil are due</span></div><small>now</small></div><div class="nt"><div class="ap"></div><div><b>Sprig, Hall</b><span>Fern is due</span></div><small>now</small></div></div>';
     },
     'o-digest': function () {
-      return SB + '<div class="bd" style="gap:16px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">8:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, your week</b><span>Today: Fern, Basil, Monstera. In 3 days: Peace lily. Tap to open the plan.</span></div><small>now</small></div></div>';
+      return SB.replace('9:41', '8:00') + '<div class="bd" style="gap:16px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">8:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, your week</b><span>Today: Fern, Basil, Monstera. In 3 days: Peace lily. Tap to open the plan.</span></div><small>now</small></div></div>';
     },
     /* Settings: reminder row */
     'o-rows': function () {

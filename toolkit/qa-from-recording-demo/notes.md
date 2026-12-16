@@ -11,7 +11,7 @@ Sprig, the notes, the recording and the findings are made up. This file shows th
 
 ## What the recording shows
 
-One screen recording, `r1`, 1 minute 50 seconds long. The phone's clock reads 9:41 in every frame. Each "Today" picture on the page is a drawing of one of these moments, because the sample has no real frames.
+One screen recording, `r1`, 1 minute 50 seconds long. The phone's clock reads 9:41 in every frame except the reminder at 1:20, where the lock screen reads 9:00, the reminder time set in Settings. Each "Today" picture on the page is a drawing of one of these moments, because the sample has no real frames.
 
 | Time | Screen | Used for |
 |---|---|---|
