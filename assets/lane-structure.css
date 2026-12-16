@@ -22,3 +22,13 @@ details.finder .filters{margin:6px 0 14px}
 /* 404 page */
 .nf-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 12px;margin:18px 0 0}
 .nf-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;font-weight:700;text-decoration:none;color:var(--ink)}
+
+/* Nine steps: the two-repo drawing */
+.repo-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 14px}
+.repo-box{border:2px solid var(--ink);border-radius:12px;padding:16px 18px}
+.repo-box h3{margin:0 0 6px;font-size:1.1rem}
+.repo-box p{margin:0 0 10px}
+.repo-box code{display:inline-block;border:1px dashed var(--ink);border-radius:6px;padding:2px 8px}
+table.tech td,table.tech th{vertical-align:top}
+@media (max-width:700px){.repo-pair{grid-template-columns:1fr}}
+table.tech td:nth-child(2){white-space:nowrap}
