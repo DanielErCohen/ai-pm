@@ -974,6 +974,9 @@ details[open]::details-content{overflow-clip-margin:8px}
   --sh-3:0 2px 4px rgba(31,42,46,.05),0 30px 60px -24px rgba(31,42,46,.32);
   --rb:18px;
 }
+/* a short page (404, imprint on a tall screen) keeps the footer at the bottom of the window */
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
 /* type */
 h1{letter-spacing:-.018em;line-height:1.1}
 h2{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.015em;line-height:1.15}
@@ -1124,6 +1127,9 @@ details.terms>summary{font-weight:600}
 .sb-feature{background:#fff;border-radius:24px;box-shadow:var(--sh-2);padding:48px;gap:48px;max-width:calc(var(--max) - 48px)}
 .sb-feature .sb-vis .pj-vis .browser{box-shadow:var(--sh-2),0 0 0 1px var(--hair);border:0;max-width:none}
 .sb-feature .tree pre{font-size:14px;line-height:1.55}
+/* one 64 px step from a header to the first section on the same paper (the band sections keep their own top padding) */
+.pagehead+.sec:not(.alt){padding-top:8px}
+.pagehead.detail+.sec:not(.alt){padding-top:24px}
 .pagehead.s-projects+.sec{padding-top:8px}
 .pagehead.s-toolkit+.sec{padding-top:48px}
 @media(max-width:700px){.sb-feature{padding:26px 20px;border-radius:20px;margin:0 18px}}
