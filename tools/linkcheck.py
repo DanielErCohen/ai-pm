@@ -16,6 +16,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
 SITE = os.path.realpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+BASE = 'https://danielercohen.github.io/ai-pm/'
 SKIP = ('http:', 'https:', 'mailto:', 'tel:', 'data:', 'javascript:', '//')
 
 
@@ -72,6 +73,7 @@ def norm_block(html, pattern, prefix):
     if not m:
         return None
     b = re.sub(r' aria-current="[^"]*"', '', m.group(0))
+    b = re.sub(r'((?:href|src)=")https://danielercohen\.github\.io/ai-pm/', r'\1', b)  # the 404 page uses full addresses
     if prefix:
         b = re.sub(r'((?:href|src)=")' + re.escape(prefix), r'\1', b)
     return re.sub(r'\s+', ' ', b)
@@ -142,7 +144,10 @@ def main():
             if i not in seen and f'id="{i}"' not in pr.script:
                 broken_idrefs.append((rel, kind, i))
         for kind, ref in pr.refs:
-            if ref.startswith(SKIP):
+            site_abs = ref.startswith(BASE)
+            if site_abs:
+                ref = ref[len(BASE):] or 'index.html'
+            elif ref.startswith(SKIP):
                 if 'fonts.googleapis.com' in ref or 'fonts.gstatic.com' in ref:
                     external_fonts.append((rel, ref))
                 continue
@@ -152,7 +157,7 @@ def main():
             if path == '':
                 target = p
             else:
-                target = os.path.normpath(os.path.join(os.path.dirname(p), path))
+                target = os.path.normpath(os.path.join(SITE if site_abs else os.path.dirname(p), path))
                 if path.endswith('/'):
                     target = os.path.join(target, 'index.html')
             if not (target.startswith(SITE) and os.path.isfile(target)):
