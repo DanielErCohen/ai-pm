@@ -10,3 +10,11 @@
   .home-hero .deck-intro{margin-top:8px}
   .home-hero .deck-intro p{display:none}
 }
+
+/* Toolkit index: the two controls above the tiles */
+details.finder{max-width:none;margin:0 0 8px}
+details.finder>summary{font-size:1.05rem}
+details.finder .pick-list{margin:6px 0 14px;padding-left:1.2em}
+details.finder .filters{margin:6px 0 14px}
+@media (scripting:none){details.filters-panel{display:none}}
+@media (max-width:700px){.pagehead.s-toolkit{padding:28px 0 20px}}
