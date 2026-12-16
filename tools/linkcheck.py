@@ -4,6 +4,10 @@
 An aria reference to an id that the page's own inline scripts write as id="<name>" counts as satisfied, because
 the script creates that element when a panel opens (the Work task board demo does this for drTitle).
 
+Two more checks run on the content pages (every page outside a *-demo folder): the header, footer and SVG symbol sprite are
+identical once relative path prefixes and aria-current are normalised, and the tool count word on the toolkit index and the
+home page ("twelve tools") matches the number of tool cards on the toolkit index.
+
 Usage: python3 linkcheck.py [site-folder]
 The site folder defaults to the folder above this script. Exit code 0 means clean, 1 means a finding.
 """
@@ -60,6 +64,63 @@ def pages():
             if f.endswith('.html'):
                 out.append(os.path.join(root, f))
     return sorted(out)
+
+
+def norm_block(html, pattern, prefix):
+    """The first block matching pattern, with the page's path prefix and aria-current taken out."""
+    m = re.search(pattern, html, re.S)
+    if not m:
+        return None
+    b = re.sub(r' aria-current="[^"]*"', '', m.group(0))
+    if prefix:
+        b = re.sub(r'((?:href|src)=")' + re.escape(prefix), r'\1', b)
+    return re.sub(r'\s+', ' ', b)
+
+
+SHARED = {
+    'header': r'<header class="site".*?</header>',
+    'footer': r'<footer class="site.*?</footer>',
+    'symbol sprite': r'<svg aria-hidden="true" focusable="false" height="0".*?</defs></svg>',
+}
+NUMBERS = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split())}
+
+
+def shared_blocks_check(content):
+    """Return findings: (page, block) for each page whose shared block differs from the first page's, or is missing."""
+    bad, ref = [], {}
+    for p in content:
+        rel = os.path.relpath(p, SITE)
+        prefix = '../' * rel.count(os.sep)
+        html = open(p, encoding='utf-8').read()
+        for name, pat in SHARED.items():
+            b = norm_block(html, pat, prefix)
+            if b is None:
+                bad.append((rel, name + ' missing'))
+            elif name not in ref:
+                ref[name] = (rel, b)
+            elif b != ref[name][1]:
+                bad.append((rel, name + ' differs from ' + ref[name][0]))
+    return bad
+
+
+def tool_count_check():
+    """Return findings for the count word ("twelve tools") against the tool cards on the toolkit index."""
+    bad = []
+    idx = open(os.path.join(SITE, 'toolkit', 'index.html'), encoding='utf-8').read()
+    cards = len(re.findall(r'<article class="tile\b', idx))
+    for rel in ('toolkit/index.html', 'index.html'):
+        html = open(os.path.join(SITE, rel), encoding='utf-8').read()
+        body = re.sub(r'(?s)<(script|style|head)\b.*?</\1>', '', html)
+        text = re.sub(r'<[^>]+>', ' ', body)
+        words = re.findall(r'\b(' + '|'.join(NUMBERS) + r') tools\b', text, re.I)
+        if not words:
+            bad.append((rel, 'no tool count word found'))
+        for w in words:
+            if NUMBERS[w.lower()] != cards:
+                bad.append((rel, f'says "{w} tools", the toolkit index has {cards} cards'))
+    if cards == 0:
+        bad.append(('toolkit/index.html', 'no tool cards found'))
+    return bad, cards
 
 
 def main():
@@ -121,6 +182,9 @@ def main():
                 t = open(os.path.join(root, f), encoding='utf-8').read()
                 if 'fonts.googleapis.com' in t or 'fonts.gstatic.com' in t:
                     external_fonts.append((os.path.relpath(os.path.join(root, f), SITE), 'font host string'))
+    content = [p for p in pages() if '-demo' + os.sep not in p]
+    shared_bad = shared_blocks_check(content)
+    count_bad, ncards = tool_count_check()
     print(f'pages checked: {len(pages())}, internal references checked: {nref}')
     print(f'broken internal links: {len(broken_files)}')
     for x in broken_files: print('  ', x)
@@ -133,7 +197,11 @@ def main():
     print(f'broken css url(): {len(css_broken)}', css_broken)
     print(f'third-party font references: {len(set(external_fonts))}')
     for x in sorted(set(external_fonts)): print('  ', x)
-    bad = len(broken_files) + len(broken_anchors) + len(broken_idrefs) + len(dup_ids) + len(css_broken) + len(set(external_fonts))
+    print(f'header, footer and symbol sprite not identical across {len(content)} content pages: {len(shared_bad)}')
+    for x in shared_bad: print('  ', x)
+    print(f'tool count word not matching the {ncards} tool cards: {len(count_bad)}')
+    for x in count_bad: print('  ', x)
+    bad = len(shared_bad) + len(count_bad) + len(broken_files) + len(broken_anchors) + len(broken_idrefs) + len(dup_ids) + len(css_broken) + len(set(external_fonts))
     sys.exit(1 if bad else 0)
 
 
