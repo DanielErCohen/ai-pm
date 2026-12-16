@@ -69,7 +69,8 @@
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        var tp = document.getElementById(t.getAttribute('aria-controls'));
+        if (tp) { tp.hidden = !on; }
       });
       if (focus) { tab.focus(); }
       if (remember) { store(storeKey, tab.getAttribute('data-key')); }
@@ -135,7 +136,7 @@
 
   /* Cycle ring */
   var ring = document.querySelector('[data-ring]');
-  if (ring) {
+  if (ring && ring.querySelector('.node')) {
     var nodes = [].slice.call(ring.querySelectorAll('.node'));
     var panels = [].slice.call(document.querySelectorAll('[data-ring-panel]'));
     var cname = ring.querySelector('.ctr-name'), clane = ring.querySelector('.ctr-lane'), chint = ring.querySelector('.ctr-hint');
@@ -145,10 +146,9 @@
       nodes.forEach(function (n, k) { n.setAttribute('aria-pressed', k === i ? 'true' : 'false'); n.setAttribute('tabindex', k === i ? '0' : '-1'); });
       panels.forEach(function (p, k) { p.hidden = k !== i; });
       var n = nodes[i];
-      cname.textContent = n.getAttribute('data-name');
-      clane.textContent = n.getAttribute('data-lane');
-      clane.setAttribute('fill', n.getAttribute('data-color'));
-      chint.textContent = 'Step ' + (i + 1) + ' of 9';
+      if (cname) { cname.textContent = n.getAttribute('data-name'); }
+      if (clane) { clane.textContent = n.getAttribute('data-lane'); clane.setAttribute('fill', n.getAttribute('data-color')); }
+      if (chint) { chint.textContent = 'Step ' + (i + 1) + ' of 9'; }
       if (focus) { n.focus(); }
     };
     nodes.forEach(function (n, i) {
@@ -204,7 +204,7 @@
     return el ? reveal(el) : false;
   };
   /* On load the browser has already tried to scroll to a target that was hidden, so scroll again once it shows */
-  if (openFromHash()) { hashTarget().scrollIntoView(); }
+  if (openFromHash()) { var ht = hashTarget(); if (ht) { ht.scrollIntoView(); } }
   window.addEventListener('hashchange', openFromHash);
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
