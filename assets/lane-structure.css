@@ -18,3 +18,7 @@ details.finder .pick-list{margin:6px 0 14px;padding-left:1.2em}
 details.finder .filters{margin:6px 0 14px}
 @media (scripting:none){details.filters-panel{display:none}}
 @media (max-width:700px){.pagehead.s-toolkit{padding:28px 0 20px}}
+
+/* 404 page */
+.nf-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 12px;margin:18px 0 0}
+.nf-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;font-weight:700;text-decoration:none;color:var(--ink)}
