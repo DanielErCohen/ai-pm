@@ -1,0 +1,12 @@
+/* Lane Pages: layout and new elements only. Plain 1 px borders, no stripes. */
+
+/* Parapet chart */
+.pp-fig{margin:14px 0 20px}
+.pp-chart{display:block;width:100%;max-width:720px;height:auto}
+.pp-chart text{font-family:var(--sans);fill:#454C50}
+.pp-fig figcaption{max-width:46em;font-size:.9rem;color:var(--muted);margin-top:8px}
+.evals .thr div{border-top:1px solid var(--line)}
+.evals .pp-fig{overflow:visible}
+.evals .pp-fig::before{content:none;display:none}
+.evals .pp-fig svg.pp-chart{min-width:0}
+.evals .pp-fig figcaption{font-size:.9rem}
