@@ -944,3 +944,19 @@ ul>li:has(>.pj-cta){grid-column:1/-1}
 .kart-still img{display:block;flex:none;width:256px;height:224px;max-width:none;image-rendering:pixelated;box-shadow:0 0 0 1px var(--line)}
 .kart-still figcaption{flex:1 1 9em}
 @media (max-width:600px){.fun-demo-head{padding:14px 16px}.fun-demo-body{padding:16px 14px 20px}.kart-fig{--s:1}}
+/* Markup contract, sprint 2026-12-16 (see DESIGN.md): plain text in place of pills, a dot for status, a card without a stripe.
+   These rules sit last so .plain-card overrides the stripe and tint of a one-class card (.tile, .pj, .pcard, .person, .pn-card) it is added to. */
+.tile-meta{margin:0 0 16px;font:400 .875rem/1.45 var(--sans);color:var(--muted)}
+.tool-links{position:relative;z-index:2;margin:0 0 12px;font-size:.875rem;line-height:1.5;color:var(--muted)}
+.tool-links a{font-weight:600}
+.status-dot{display:inline-flex;align-items:center;gap:7px;font:600 .875rem/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.status-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sd,var(--muted));flex:none}
+.status-dot.sd-live{--sd:var(--s-live)}
+.status-dot.sd-paused::before{background:transparent;box-shadow:inset 0 0 0 2px var(--s-live)}
+.status-dot.sd-wip{--sd:var(--s-wip)}
+.status-dot.sd-stopped{--sd:var(--s-stopped)}
+.plain-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+:where(.plain-card){padding:20px 22px} /* zero specificity: a card it is added to keeps its own padding */
+.pn-card.next.plain-card,.pn-card.plain-card:hover{border:1px solid var(--line)}
+.pn-card.plain-card:hover{background:#FFFDF8}
+.plain-card>:last-child{margin-bottom:0}
