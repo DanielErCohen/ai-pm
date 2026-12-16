@@ -1,38 +1,28 @@
-@font-face{font-family:SourceSerif;src:url(fonts/source-serif-4-latin-700-normal.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
 .artifact{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#1F2A2E;--muted:#5B6266;--line:#DDDCD5;--control-line:#83978C;--teal:#0F6E6E;--teal-hover:#0B5858;--teal-soft:#EDF4EF;--career:#A4452C;--radius:16px;--shadow:0 14px 40px rgba(31,42,46,.055);color-scheme:light}
 .artifact *{box-sizing:border-box}
 .artifact{scroll-padding-top:24px}
 .artifact{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.artifact h1,.artifact h2,.artifact h3{font-family:SourceSerif,Georgia,serif;line-height:1.12}
+.artifact h1,.artifact h2,.artifact h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12}
 .artifact h1{font-size:clamp(38px,4.4vw,56px);letter-spacing:-.04em;margin:10px 0 16px}
 .artifact h2{font-size:25px;letter-spacing:-.02em;margin:0 0 18px}
 .artifact h3{font-size:22px;margin:0 0 16px}
 .artifact p{margin:0 0 16px}
 .artifact a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
 .artifact button,.artifact input,.artifact textarea{font:inherit}
-.artifact button,.artifact a.button,.artifact .file{min-height:46px;border:1px solid var(--control-line);border-radius:12px;background:var(--surface);color:var(--ink);padding:11px 17px;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease,transform 140ms ease}
-.artifact button:hover,.artifact a.button:hover,.artifact .file:hover{background:#F0F5F0;border-color:var(--teal)}
+.artifact button,.artifact a.button{min-height:46px;border:1px solid var(--control-line);border-radius:12px;background:var(--surface);color:var(--ink);padding:11px 17px;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease,transform 140ms ease}
+.artifact button:hover,.artifact a.button:hover{background:#F0F5F0;border-color:var(--teal)}
 .artifact a.primary,.artifact button.primary{background:var(--teal);border-color:var(--teal);color:white;box-shadow:0 2px 2px rgba(15,110,110,.08)}
 .artifact a.primary:hover,.artifact button.primary:hover{background:var(--teal-hover);border-color:var(--teal-hover)}
 .artifact button:active,.artifact a.button:active{transform:translateY(0);box-shadow:none}
 .artifact button:focus-visible,.artifact a:focus-visible,.artifact input:focus-visible,.artifact textarea:focus-visible,.artifact summary:focus-visible,.artifact [tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 .artifact .wrap{max-width:1180px;margin:auto;padding:0 32px}
-.artifact .review{background:#F3E5CB;color:#51452E;padding:6px 20px;text-align:center;font-size:11px;letter-spacing:.025em}
-.artifact header{border-bottom:1px solid var(--line)}
-.artifact header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:20px}
-.artifact .brand{font-family:SourceSerif,Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap}
 
-.artifact nav{font-size:13px}
-.artifact nav a{text-decoration:none;border-radius:8px;padding:9px 11px}
-.artifact nav a:hover{background:#E9EFE8}
 .artifact .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:36px;padding:48px 0 32px}
 .artifact .eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750;margin:0}
 .artifact .lede{max-width:50ch;margin:0;font-size:17px;line-height:1.6}
 .artifact .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.artifact .top-actions{display:grid;grid-template-columns:auto auto;justify-content:end;max-width:410px;gap:11px 9px}
 .artifact .action-help,.artifact .copy-feedback{font-size:12px;color:var(--muted);margin:0;flex-basis:100%;font-weight:400;line-height:1.55}
 .artifact .action-help{font-size:14px}
-.artifact .top-actions .action-help,.artifact .top-actions .copy-feedback{grid-column:1/-1;text-align:right}
 .artifact .copy-feedback:empty{display:none}
 .artifact .filetype{font-size:10px;line-height:1.4;letter-spacing:.04em;border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:1px 4px}
 .artifact .download-pack::before,.artifact .copy-prompt::before{content:"";display:inline-block;width:16px;height:16px;flex:0 0 16px;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain}
@@ -88,36 +78,17 @@
 .artifact .status{min-height:24px;font-size:13px;color:var(--teal);margin:10px 0}
 .artifact .status.copy-feedback{margin:10px 0}
 
-.artifact footer{border-top:1px solid var(--line);padding-top:22px!important;padding-bottom:22px!important;font-size:12px;color:var(--muted)}
-.artifact footer p{margin:0}
-.artifact .skip{position:absolute;top:-120px}
-.artifact .skip:focus{top:8px;left:10px;z-index:9;background:white;padding:10px;border-radius:8px}
 .artifact [hidden]{display:none!important}
 .artifact noscript{display:block;padding:16px;background:#F3DEB7}
-.artifact .section{padding-top:40px;padding-bottom:40px}
-.artifact .section>h1{max-width:18ch}
-.artifact .section>.demo{margin-top:20px}
-.artifact .section>.demo+details{margin-top:24px}
-.artifact .section>details{padding:0 18px;border:1px solid var(--line);border-radius:12px;background:#FCFBF7;margin-top:12px}
-.artifact .file{justify-content:flex-start;flex-wrap:wrap;gap:10px;padding:12px 16px}
-.artifact .file input{max-width:100%;font-size:12px;font-weight:400}
-.artifact input::file-selector-button{font:inherit;color:var(--ink);border:1px solid var(--control-line);border-radius:7px;background:#F7F4EE;min-height:36px;padding:6px 10px;margin-right:10px;cursor:pointer}
 @keyframes panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-@media(hover:hover) and (pointer:fine){.artifact .top-actions button:hover,.artifact .top-actions .button:hover,.artifact .bottom-actions button:hover,.artifact .bottom-actions .button:hover{transform:translateY(-1px)}}
+@media(hover:hover) and (pointer:fine){.artifact .bottom-actions button:hover,.artifact .bottom-actions .button:hover{transform:translateY(-1px)}}
 @media(max-width:900px){.artifact .intro{gap:22px}
-.artifact .top-actions{grid-template-columns:1fr;min-width:230px}
-.artifact .top-actions .action-help,.artifact .top-actions .copy-feedback{grid-column:auto;max-width:28ch}
 .artifact .tablist{margin-left:22px;margin-right:22px}
 .artifact .panel{padding-left:22px;padding-right:22px}}
 @media(max-width:760px){.artifact .wrap{padding-left:18px;padding-right:18px}
-.artifact header .wrap{min-height:68px;gap:12px}
-.artifact .brand{font-size:20px}
-.artifact nav a{padding:7px 0;font-size:12px}
 .artifact .intro{grid-template-columns:1fr;gap:22px;padding:30px 0 26px}
 .artifact h1{font-size:42px;max-width:15ch}
 .artifact .lede{font-size:16px}
-.artifact .top-actions{grid-template-columns:auto auto;justify-content:start;min-width:0;max-width:none;gap:10px}
-.artifact .top-actions .action-help,.artifact .top-actions .copy-feedback{grid-column:1/-1;max-width:none;text-align:left}
 .artifact .demo{border-radius:18px}
 .artifact .demo-head{padding:20px;gap:16px}
 .artifact .demo-head .row{flex-wrap:nowrap}
@@ -131,18 +102,12 @@
 .artifact .options>details{padding:0 18px}
 
 .artifact .bottom-actions{padding:18px}
-.artifact .section{padding-top:28px}
-.artifact .section>h1{font-size:38px}
-.artifact .file{width:100%}}
+}
 @media(max-width:380px){.artifact .wrap{padding-left:12px;padding-right:12px}
 .artifact .intro{padding-top:26px}
 .artifact h1{font-size:38px}
-.artifact .brand{font-size:18px}
 
-.artifact .top-actions{grid-template-columns:1fr;width:100%}
-.artifact .top-actions .action-help,.artifact .top-actions .copy-feedback{grid-column:auto}
 .artifact .actions .download-pack{width:100%}
-.artifact .top-actions .copy-prompt{justify-self:start}
 .artifact .demo-head{padding:18px 16px}
 .artifact .demo-head .row{width:100%;flex-wrap:wrap}
 .artifact .demo-head .row button{flex:1;font-size:11px;padding:8px 6px}
@@ -151,11 +116,8 @@
 .artifact .panel .entry{padding:18px 15px}
 .artifact .options>details{padding:0 16px}
 
-.artifact .file input{width:100%}}
-@media(min-width:381px) and (max-width:480px){.artifact .top-actions{grid-template-columns:1fr auto;width:100%}
-.artifact .top-actions button,.artifact .top-actions .button{font-size:13px;padding:11px 12px;white-space:nowrap}
-.artifact .top-actions .copy-prompt::before,.artifact .top-actions .download-pack::before{display:none}
-.artifact .demo-head button{font-size:11px;padding:8px;white-space:nowrap}}
+}
+@media(min-width:381px) and (max-width:480px){.artifact .demo-head button{font-size:11px;padding:8px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.artifact{scroll-behavior:auto}
 .artifact *,.artifact *::before,.artifact *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .artifact button:hover,.artifact a.button:hover{transform:none!important}}
@@ -175,9 +137,8 @@
 .artifact .actions a.button.primary,.artifact .actions button.copy-prompt.primary{border-color:var(--accent);background:var(--accent);color:#fff}
 @media (max-width:640px){.artifact .wrap{padding-left:18px;padding-right:18px}}
 .artifact .actions a.button,.artifact .actions button.copy-prompt{white-space:nowrap}
-/* tool-page actions: no overlap with the lede on wide screens, stacked full width on phones */
-.artifact .top-actions{max-width:none}
-@media (max-width:640px){.artifact .top-actions{grid-template-columns:1fr;justify-items:stretch;width:100%}.artifact .actions a.button,.artifact .actions button.copy-prompt{width:100%;justify-content:center}}
+/* tool-page actions: stacked full width on phones */
+@media (max-width:640px){.artifact .actions a.button,.artifact .actions button.copy-prompt{width:100%;justify-content:center}}
 /* release QA: preview edge in the tool's category color; support panel on the content width; record headings spaced */
 .artifact .demo{border-left:3px solid var(--cat,var(--career))}
 .artifact-support{max-width:calc(var(--max,1120px) - 48px)}
