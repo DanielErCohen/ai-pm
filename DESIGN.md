@@ -2,7 +2,7 @@
 
 The look is "surfaces and soft light": white cards lifted off a warm paper page by a soft shadow, sections that alternate paper and a deeper paper band, real product pictures in window frames, teal for links and actions only. Every page uses the tokens in `style.css` `:root`, one page header, one section pattern and the components below. Tool pages also load `assets/artifact-ui.css` for their previews; its last block makes their header, actions, cards and focus rings follow this system.
 
-The look lives in the last block of `style.css` ("Look B") and of `assets/artifact-ui.css`. Until the final lane folds them in, `assets/lane-structure.css` (toolkit controls, two-repo drawing, folder tree) and `assets/lane-pages.css` (Parapet chart, Skills tiles, limits table, three-step strip, Sparktale stage) style the elements the structure and pages lanes added, with the same tokens.
+The look lives in the last block of `style.css` ("Look B") and of `assets/artifact-ui.css`. The rules for the toolkit controls, two-repo drawing, folder tree, Parapet chart, Skills tiles, limits table, three-step strip and Sparktale stage follow it, with the same tokens. The footer is two lists in `.foot-links`: the five sections, then LinkedIn, GitHub and Imprint and privacy.
 
 ## Tokens
 

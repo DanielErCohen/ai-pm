@@ -1323,7 +1323,7 @@ body .wtb-see{display:flex;gap:16px;align-items:flex-start}
 body .wtb-thumb{flex:0 0 240px;display:block}
 body .wtb-thumb img{display:block;width:100%;height:auto;border:0;border-radius:10px;box-shadow:var(--sh-1),0 0 0 1px var(--hair)}
 @media (max-width:640px){body .wtb-see{flex-direction:column}body .wtb-thumb{flex:none;width:100%}}
-body .lim-h{margin:48px 0 10px}
+body .lim-h,.artifact .lim-h{margin:48px 0 10px}
 body .lim-wrap~.note-list{margin-top:4px}
 body .lim-lead{max-width:46em}
 body .lim-wrap{margin:12px 0 16px}
