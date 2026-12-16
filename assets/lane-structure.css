@@ -32,3 +32,8 @@ details.finder .filters{margin:6px 0 14px}
 table.tech td,table.tech th{vertical-align:top}
 @media (max-width:700px){.repo-pair{grid-template-columns:1fr}}
 table.tech td:nth-child(2){white-space:nowrap}
+
+/* Fun stuff: the folder tree */
+.sb-tree{max-width:420px;margin:0 0 18px}
+.sb-tree .pj-vis{--sc:var(--c-method);height:auto;padding:0;border:0;background:none;overflow:visible;margin:0}
+.sb-tree .pj-vis .browser{border-radius:10px;border-bottom:1px solid var(--line)}
