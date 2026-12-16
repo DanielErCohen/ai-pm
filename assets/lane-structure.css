@@ -21,7 +21,7 @@ details.finder>summary:hover{border-color:var(--ink)}
 details.finder:not(.filters-panel){--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1.2'/%3E%3Ccircle cx='4.5' cy='12' r='1.2'/%3E%3Ccircle cx='4.5' cy='18' r='1.2'/%3E%3C/svg%3E")}
 details.filters-panel{--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3E%3Ccircle cx='16' cy='6' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E")}
 /* a filter is on while the panel is closed: the control shows it */
-details.filters-panel:has(button.chip[aria-pressed="true"])>summary{border-color:var(--accent);background:#EDF4F2;box-shadow:inset 0 0 0 1px var(--accent)}
+details.filters-panel:not([open]):has(button.chip[aria-pressed="true"])>summary{border-color:var(--accent);background:#EDF4F2;box-shadow:inset 0 0 0 1px var(--accent)}
 details.finder[open]{background:#fff;border-radius:14px;box-shadow:var(--sh-1),0 0 0 1px var(--control,#8C8577);padding:0 16px 6px}
 details.finder[open]>summary{border:0;box-shadow:none;background:none;border-radius:0;padding:0;border-bottom:1px solid var(--hair)}
 details.finder .pick-list{margin:12px 0 10px;padding-left:1.2em}
