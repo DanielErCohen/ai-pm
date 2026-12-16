@@ -1,7 +1,5 @@
 /* Shared artifact preview controls. Example content stays local to this page. */
 (function(){'use strict';
-function openHashTarget(){var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(error){return;}var target=id&&document.getElementById(id);for(var node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}if(target)target.scrollIntoView();}
-window.addEventListener('hashchange',openHashTarget);if(location.hash)openHashTarget();
 document.querySelectorAll('[data-artifact-viewer]').forEach(function(root){
  var modes=[].slice.call(root.querySelectorAll('[data-view-mode]'));
  modes.forEach(function(button){button.addEventListener('click',function(){

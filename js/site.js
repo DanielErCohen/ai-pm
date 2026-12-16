@@ -205,7 +205,7 @@
   };
   /* On load the browser has already tried to scroll to a target that was hidden, so scroll again once it shows */
   if (openFromHash()) { var ht = hashTarget(); if (ht) { ht.scrollIntoView(); } }
-  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('hashchange', function () { if (openFromHash()) { var ht = hashTarget(); if (ht) { ht.scrollIntoView(); } } });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a) { return; }
