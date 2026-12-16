@@ -11,21 +11,37 @@
   .home-hero .deck-intro p{display:none}
 }
 
-/* Toolkit index: the two controls above the tiles */
-details.finder{max-width:none;margin:0 0 8px}
-details.finder>summary{font-size:1.05rem}
-details.finder .pick-list{margin:6px 0 14px;padding-left:1.2em}
-details.finder .filters{margin:6px 0 14px}
+/* Toolkit index: the two controls above the tiles. Closed, each reads as a button with an icon and a chevron;
+   open, it becomes a white panel that spans the row. Side by side from 641 px, stacked on phones. */
+details.finder{max-width:none;margin:0 0 12px}
+details.finder>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;background:#fff;border:1px solid var(--control,#8C8577);border-radius:12px;box-shadow:var(--sh-1);color:var(--ink);font:600 1rem/1.3 var(--sans)}
+details.finder>summary::before{content:"";flex:none;width:18px;height:18px;background:var(--accent);-webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat}
+details.finder>summary::after{margin-left:auto;flex:none;color:var(--ink)}
+details.finder>summary:hover{border-color:var(--ink)}
+details.finder:not(.filters-panel){--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1.2'/%3E%3Ccircle cx='4.5' cy='12' r='1.2'/%3E%3Ccircle cx='4.5' cy='18' r='1.2'/%3E%3C/svg%3E")}
+details.filters-panel{--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3E%3Ccircle cx='16' cy='6' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E")}
+/* a filter is on while the panel is closed: the control shows it */
+details.filters-panel:has(button.chip[aria-pressed="true"])>summary{border-color:var(--accent);background:#EDF4F2;box-shadow:inset 0 0 0 1px var(--accent)}
+details.finder[open]{background:#fff;border-radius:14px;box-shadow:var(--sh-1),0 0 0 1px var(--control,#8C8577);padding:0 16px 6px}
+details.finder[open]>summary{border:0;box-shadow:none;background:none;border-radius:0;padding:0;border-bottom:1px solid var(--hair)}
+details.finder .pick-list{margin:12px 0 10px;padding-left:1.2em}
+details.finder .filters{margin:8px 0 4px;padding:0;background:none;box-shadow:none;border-radius:0}
+details.finder .filter-status{margin:4px 0 8px}
+@media (min-width:641px){
+  details.finder{display:inline-block;vertical-align:top;margin:0 10px 12px 0}
+  details.finder[open]{display:block;margin-right:0}
+}
 @media (scripting:none){details.filters-panel{display:none}}
 @media (max-width:700px){.pagehead.s-toolkit{padding:28px 0 20px}}
+@media (max-width:640px){details.finder{margin-bottom:10px}}
 
 
-/* Nine steps: the two-repo drawing */
+/* Nine steps: the two-repo drawing, two white surfaces */
 .repo-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 14px}
-.repo-box{border:2px solid var(--ink);border-radius:12px;padding:16px 18px}
+.repo-box{background:#fff;border-radius:var(--rb,18px);box-shadow:var(--sh-1),0 0 0 1px var(--hair);padding:20px 22px}
 .repo-box h3{margin:0 0 6px;font-size:1.1rem}
 .repo-box p{margin:0 0 10px}
-.repo-box code{display:inline-block;border:1px dashed var(--ink);border-radius:6px;padding:2px 8px}
+.repo-box code{display:inline-block;border:1px dashed var(--control,#8C8577);border-radius:6px;padding:2px 8px}
 table.tech td,table.tech th{vertical-align:top}
 @media (max-width:700px){.repo-pair{grid-template-columns:1fr}}
 table.tech td:nth-child(2){white-space:nowrap}
@@ -33,4 +49,4 @@ table.tech td:nth-child(2){white-space:nowrap}
 /* Fun stuff: the folder tree */
 .sb-tree{max-width:420px;margin:0 0 18px}
 .sb-tree .pj-vis{--sc:var(--c-method);height:auto;padding:0;border:0;background:none;overflow:visible;margin:0}
-.sb-tree .pj-vis .browser{border-radius:10px;border-bottom:1px solid var(--line)}
+.sb-tree .pj-vis .browser{border-radius:12px;border:0;box-shadow:var(--sh-2),0 0 0 1px var(--hair)}
