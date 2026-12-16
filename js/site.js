@@ -227,21 +227,6 @@
     sync();
   }
 
-  /* Timeline */
-  var tl = document.querySelector('[data-timeline]');
-  if (tl) {
-    var btns = [].slice.call(tl.querySelectorAll('.tl-btn'));
-    btns.forEach(function (b) {
-      var panel = document.getElementById(b.getAttribute('aria-controls'));
-      panel.hidden = true;
-      b.addEventListener('click', function () {
-        var open = b.getAttribute('aria-expanded') === 'true';
-        btns.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
-        if (!open) { b.setAttribute('aria-expanded', 'true'); panel.hidden = false; }
-      });
-    });
-  }
-
   /* Visit counts: GoatCounter, self-hosted count.js, no cookies. Live site only. */
   var me = document.currentScript;
   if (me && location.hostname === 'danielercohen.github.io') {
