@@ -40,92 +40,11 @@
 <h1>Parapet</h1><p class="lede">Pre-bid software for estimators at mid-market general contractors.</p><details class="whyline"><summary><span class="whyline-k">Why I built it</span><span class="whyline-t">Estimators spend 16 to 24 hours per project reading drawings to write a scope of work, the list of items a bid must cover, so I tested whether AI could do that reading.</span></summary><ul><li>The range comes from my interviews with construction estimators. It depends on project scope.</li><li>Only the estimator knows how the scope gets built, so the work is slow and hard to hand over.</li><li>Before the rebuild I set a quality line of 7.5 out of 10. Only one drawing set reached it. No round held above it.</li></ul></details>
 
 <dl class="facts"><div><dt>Type</dt><dd>B2B SaaS, web</dd></div><div><dt>My role</dt><dd>Solo, product and engineering</dd></div></dl>
-<p class="pverdict">I stopped on 26 Sep '26. The AI's drafts missed both lines I had set: a score of 7.5 out of 10 and 95% of the estimator's rows found. I had replaced the score with a test of estimator time saved, and I stopped before that test ran.</p><nav aria-label="Read the Parapet case" class="cta"><a class="btn sm" href="#evals">How I scored it</a><a class="btn sm" href="#production-check">First live run</a><a class="btn sm" href="#metric-change">Change of test</a><a class="btn sm" href="#stopped">Why I stopped</a></nav></div></section>
+<p class="pverdict">I stopped on 26 Sep '26. The AI's drafts missed both lines I had set: a score of 7.5 out of 10 and 95% of the estimator's rows found. I stopped before the estimator time test that was to replace the score.</p><nav aria-label="Read the Parapet case" class="cta"><a class="btn sm" href="#evals">How I scored it</a><a class="btn sm" href="#production-check">First live run</a><a class="btn sm" href="#metric-change">Change of test</a><a class="btn sm" href="#stopped">Why I stopped</a></nav></div></section>
 <section class="sec alt psec evals" style="--sc:var(--s-stopped)"><div class="wrap"><h2 id="evals">Scores against the 7.5 line</h2>
 <p>I scored the AI's draft list against the list a human estimator wrote for the same drawings.</p>
-<figure class="pp-fig"><svg class="pp-chart" role="img" viewBox="0 0 400 336" xmlns="http://www.w3.org/2000/svg" aria-label="Chart of scores out of 10 against a dashed 7.5 line. First pipeline, five rounds from 2 May to 7 Jun '26: scores for each drawing set; only one reached 7.5, on 4 Jun, and the next best was 7.4 on 13 May. Rebuilt pipeline, six rounds from 2 to 16 Sep '26: round means of 4.3, 6.3, 6.0, 6.4, 6.6 and 5.9, with capped overall scores of 4.0 and 3.0 on the last two. No rebuilt round reaches the line. Stopped on 26 Sep '26.">
-<line x1="34" x2="392" y1="270.0" y2="270.0" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="274.0" text-anchor="end" font-size="12">2</text>
-<line x1="34" x2="392" y1="231.7" y2="231.7" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="235.7" text-anchor="end" font-size="12">3</text>
-<line x1="34" x2="392" y1="193.3" y2="193.3" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="197.3" text-anchor="end" font-size="12">4</text>
-<line x1="34" x2="392" y1="155.0" y2="155.0" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="159.0" text-anchor="end" font-size="12">5</text>
-<line x1="34" x2="392" y1="116.7" y2="116.7" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="120.7" text-anchor="end" font-size="12">6</text>
-<line x1="34" x2="392" y1="78.3" y2="78.3" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="82.3" text-anchor="end" font-size="12">7</text>
-<line x1="34" x2="392" y1="40.0" y2="40.0" stroke="#E2DDD2" stroke-width="1"/>
-<text x="28" y="44.0" text-anchor="end" font-size="12">8</text>
-<text x="104" y="16" text-anchor="middle" font-size="13" font-weight="700">First pipeline</text>
-<text x="279" y="16" text-anchor="middle" font-size="13" font-weight="700">Rebuilt pipeline</text>
-<line x1="185" x2="185" y1="24" y2="270" stroke="#C9C3B6" stroke-width="1" stroke-dasharray="3 4"/>
-<line x1="34" x2="392" y1="59.2" y2="59.2" stroke="#A4452C" stroke-width="2.5" stroke-dasharray="7 5"/>
-<text x="196" y="53.2" font-size="13" font-weight="700" style="fill:#A4452C">7.5 line</text>
-<line x1="374" x2="374" y1="40" y2="270" stroke="#1F2A2E" stroke-width="2"/>
-<text x="392" y="34" text-anchor="end" font-size="12" font-weight="700">Stopped 26 Sep</text>
-<line x1="52" x2="52" y1="135.8" y2="124.3" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<circle cx="52" cy="135.8" r="4.5" fill="#1F2A2E"/>
-<circle cx="52" cy="124.3" r="4.5" fill="#1F2A2E"/>
-<text x="52" y="288" text-anchor="middle" font-size="12">1</text>
-<line x1="78" x2="78" y1="135.8" y2="116.7" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<circle cx="67.5" cy="135.8" r="4.5" fill="#1F2A2E"/>
-<circle cx="74.5" cy="135.8" r="4.5" fill="#1F2A2E"/>
-<circle cx="78" cy="124.3" r="4.5" fill="#1F2A2E"/>
-<circle cx="78" cy="116.7" r="4.5" fill="#1F2A2E"/>
-<text x="78" y="288" text-anchor="middle" font-size="12">2</text>
-<line x1="104" x2="104" y1="97.5" y2="63.0" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<circle cx="104" cy="97.5" r="4.5" fill="#1F2A2E"/>
-<circle cx="104" cy="89.8" r="4.5" fill="#1F2A2E"/>
-<circle cx="104" cy="86.0" r="4.5" fill="#1F2A2E"/>
-<circle cx="104" cy="63.0" r="4.5" fill="#1F2A2E"/>
-<text x="104" y="288" text-anchor="middle" font-size="12">3</text>
-<line x1="130" x2="130" y1="120.5" y2="59.2" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<circle cx="130" cy="120.5" r="4.5" fill="#1F2A2E"/>
-<circle cx="130" cy="116.7" r="4.5" fill="#1F2A2E"/>
-<circle cx="130" cy="59.2" r="4.5" fill="#1F2A2E"/>
-<text x="130" y="288" text-anchor="middle" font-size="12">4</text>
-<line x1="156" x2="156" y1="97.5" y2="89.8" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<circle cx="156" cy="97.5" r="4.5" fill="#1F2A2E"/>
-<circle cx="156" cy="89.8" r="4.5" fill="#1F2A2E"/>
-<text x="156" y="288" text-anchor="middle" font-size="12">5</text>
-<text x="95" y="67.0" text-anchor="end" font-size="12" style="fill:#2C373B">7.4</text>
-<text x="139" y="74.2" font-size="12" font-weight="700" style="fill:#2C373B">7.5</text>
-<circle cx="214" cy="181.8" r="4.5" fill="#1F2A2E"/>
-<text x="214" y="172.8" text-anchor="middle" font-size="12" style="fill:#2C373B">4.3</text>
-<text x="214" y="288" text-anchor="middle" font-size="12">1</text>
-<circle cx="240" cy="105.2" r="4.5" fill="#1F2A2E"/>
-<text x="240" y="96.2" text-anchor="middle" font-size="12" style="fill:#2C373B">6.3</text>
-<text x="240" y="288" text-anchor="middle" font-size="12">2</text>
-<circle cx="266" cy="116.7" r="4.5" fill="#1F2A2E"/>
-<text x="266" y="107.7" text-anchor="middle" font-size="12" style="fill:#2C373B">6</text>
-<text x="266" y="288" text-anchor="middle" font-size="12">3</text>
-<circle cx="292" cy="101.3" r="4.5" fill="#1F2A2E"/>
-<text x="292" y="92.3" text-anchor="middle" font-size="12" style="fill:#2C373B">6.4</text>
-<text x="292" y="288" text-anchor="middle" font-size="12">4</text>
-<line x1="318" x2="318" y1="93.7" y2="193.3" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<rect x="313.5" y="188.8" width="9" height="9" fill="#fff" stroke="#1F2A2E" stroke-width="2" transform="rotate(45 318 193.3)"/>
-<text x="318" y="212.3" text-anchor="middle" font-size="12" style="fill:#2C373B">4</text>
-<circle cx="318" cy="93.7" r="4.5" fill="#1F2A2E"/>
-<text x="318" y="84.7" text-anchor="middle" font-size="12" style="fill:#2C373B">6.6</text>
-<text x="318" y="288" text-anchor="middle" font-size="12">5</text>
-<line x1="344" x2="344" y1="120.5" y2="231.7" stroke="#6B7075" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<rect x="339.5" y="227.2" width="9" height="9" fill="#fff" stroke="#1F2A2E" stroke-width="2" transform="rotate(45 344 231.7)"/>
-<text x="344" y="250.7" text-anchor="middle" font-size="12" style="fill:#2C373B">3</text>
-<circle cx="344" cy="120.5" r="4.5" fill="#1F2A2E"/>
-<text x="344" y="111.5" text-anchor="middle" font-size="12" style="fill:#2C373B">5.9</text>
-<text x="344" y="288" text-anchor="middle" font-size="12">6</text>
-<text x="104" y="308" text-anchor="middle" font-size="12" style="fill:#5B6266">2 May to 7 Jun '26</text>
-<text x="279" y="308" text-anchor="middle" font-size="12" style="fill:#5B6266">2 to 16 Sep '26</text>
-<text x="104" y="325" text-anchor="middle" font-size="12" style="fill:#5B6266">5 rounds</text>
-<text x="279" y="325" text-anchor="middle" font-size="12" style="fill:#5B6266">6 rounds</text>
-</svg>
-
-<figcaption>Score out of 10 for each round. First pipeline: one dot per drawing set, on a sheet of 13 criteria. Rebuilt pipeline: the round mean of 14 criteria, with a diamond where a cap tied to correction cost (how much an estimator must fix) held the overall score lower. I rebuilt extraction in Aug '26, between the two groups. A 7.1 in Sep '26 came from a run with a broken supporting service and is left out.</figcaption></figure>
-<div class="thr"><div><b>95% recall</b><span>Recall is the share of the estimator's own rows the AI found, per drawing set. A kill line is the result, written before the test, that means stop. This one was written into the redesign on 3 Sep '26, before it was built.</span></div><div><b>Above 7.5 of 10</b><span>The whole-list score had to hold above this across sets. I set the bar in Aug '26. 7.5 was the best score any earlier run had reached, in Jun '26.</span></div></div>
-<p>The 7.5 line was my mistake. A bar taken from the best earlier score measures the old system. <a href="../toolkit/project-start.html">Project start</a> now writes every kill line from the user's need.</p>
-<details class="whyline" id="every-score"><summary><span class="whyline-k">Every score, round by round</span><span class="whyline-t">The same data with dates and set counts for each round.</span></summary>
+<h3>Five scoring rounds on the first pipeline</h3>
+<p>No round held above 7.5. One drawing set reached it, at 7.5 on 4 Jun '26.</p>
 <figure><svg aria-label="Dot chart of scores out of 10 for each drawing set in five scoring rounds from 2 May '26 to 7 Jun '26, against a dashed line at 7.5. Only one set reached the line, at 7.5 on 4 Jun '26. The next best was 7.4 on 13 May '26." class="chart" role="img" viewbox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
 <line stroke="#E2DDD2" stroke-width="1" x1="46" x2="744" y1="286.0" y2="286.0"></line>
 <text font-size="12" text-anchor="end" x="38" y="290.0">5</text>
@@ -178,6 +97,8 @@
 <text font-size="12" text-anchor="middle" x="674.2" y="306">7 Jun</text>
 <text font-size="11" style="fill:#5B6266" text-anchor="middle" x="674.2" y="321">2 sets</text>
 </svg><figcaption>Score out of 10 for each drawing set, by round, on the first sheet (13 criteria, 130 points). A hollow dot marks a score the scorecard gives as approximate. The dashed line is 7.5. Only one set reached it.</figcaption></figure>
+<h3>Rounds on the rebuilt pipeline</h3>
+<p>Across six rounds in two weeks the mean rose from 4.3 to a plateau between 5.9 and 6.6. A cap tied to correction cost (how much an estimator must fix) then held the overall score at 4.0, then 3.0.</p>
 <figure><svg aria-label="Dot chart of the round mean out of 10 for six scoring rounds from 2 Sep '26 to 16 Sep '26: 4.3, 6.3, 6.0, 6.4, 6.6 and 5.9, with capped overall scores of 4.0 and 3.0 on the last two, against a dashed line at 7.5. No round reaches the line." class="chart" role="img" viewbox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
 <line stroke="#E2DDD2" stroke-width="1" x1="46" x2="744" y1="286.0" y2="286.0"></line>
 <text font-size="12" text-anchor="end" x="38" y="290.0">2</text>
@@ -225,7 +146,9 @@
 <text font-size="11" style="fill:#2C373B" x="702.3" y="114.5">5.9</text>
 <text font-size="12" text-anchor="middle" x="685.8" y="306">16 Sep</text>
 <text font-size="11" style="fill:#5B6266" text-anchor="middle" x="685.8" y="321">3 sets</text>
-</svg><figcaption>Mean of the 14 criteria per round before the cap (filled dot). Hollow dots show the capped overall score where the cap was applied. A 7.1 in Sep '26 came from a run with a broken supporting service and is left out.</figcaption></figure></details>
+</svg><figcaption>Mean of the 14 criteria per round before the cap (filled dot). Hollow dots show the capped overall score where the cap was applied. A 7.1 in Sep '26 came from a run with a broken supporting service and is left out.</figcaption></figure>
+<div class="thr"><div><b>95% recall</b><span>Recall is the share of the estimator's own rows the AI found, per drawing set. A kill line is the result, written before the test, that means stop. This one was written into the redesign on 3 Sep '26, before it was built.</span></div><div><b>Above 7.5 of 10</b><span>The whole-list score had to hold above this across sets. I set the bar in Aug '26. 7.5 was the best score any earlier run had reached, in Jun '26.</span></div></div>
+<p>The 7.5 line was my mistake. A bar taken from the best earlier score measures the old system. <a href="../toolkit/project-start.html">Project start</a> now writes every kill line from the user's need.</p>
 <details class="whyline" id="scoring-sheet"><summary><span class="whyline-k">How the scoring sheet worked</span><span class="whyline-t">A list that needed heavy correction could not score well on the 0 to 10 sheet.</span></summary><ul><li>An eval is a fixed test set with a scoring sheet. Mine compared the AI's draft of an estimator's scope list (one row per item, grouped by trade division) with the list a human estimator wrote for the same drawings.</li><li>From Sep '26 the sheet scored 14 criteria. The overall score could not exceed the correction-cost score plus 2, so a list that needs heavy correction cannot score well however much it found.</li><li>The first pipeline used an earlier sheet of 13 criteria. Scores from the two sheets do not compare.</li><li>The decision log says the Apr '26 gain on the first pipeline was "partly luck of the run". On the two criteria estimators asked for most, supplier attribution (the supplier names) fell from 5.6 in Apr '26 to 3.5 and then 2.0 in May '26, while prompt-only fixes were going in.</li><li>The challenge review chose a structural fix: a fixed-rule reader that does not guess, beside the model. In Aug '26 I chose to rebuild extraction, and the first pipeline was deleted when the rebuilt one became the only path.</li><li>The verdict also estimated that drawings held only part of an estimator's list. That estimate came from a separate coverage analysis. The two figures are not measured against the same total, so I do not compare them as percentages.</li></ul></details>
 <p>The 7.5 score combined quality criteria. The 95% line asked how much of an estimator's list the pipeline found. Time saved in a real estimation task stayed unmeasured.</p>
 </div></section>
@@ -247,10 +170,10 @@
 <div class="u-card" style="margin-top:12px;font-size:11.5px"><b>Gap analysis - Keystone Interiors</b><br/>Scope item 09 51 13 acoustical ceilings: allowance missing. Scope item 09 65 00 resilient flooring: excluded in quote notes.</div>
 <div class="u-row" style="margin-top:10px"><small>Bid list drawn by distance from site</small><div class="u-btn" style="padding:6px 12px">Send RFQs</div></div>
 </div></div></div><p class="mock-note">Illustrative mockup with generic content, drawn in HTML and CSS. Company names are made up.</p></div></div></section>
-<section class="sec psec" style="--sc:var(--s-stopped)"><div class="wrap"><h2>What I tried</h2><p>Copying the estimation software estimators already used was easy. It could not compete without reliable drawing extraction, so I built the pre-bid workflow around AI extraction: the AI reads construction drawings and writes the list of work a bid has to price. An AI feature needs an eval, a fixed set of test cases with a scoring sheet, to back it or to contradict it. I wrote the pass line before building.</p><ul><li>Around that sat the rest of the pre-bid workflow: project setup, a record of drawings, a subcontractor database with AI scoring, bid lists by distance from the site, requests for quotes (RFQs), quotes read by AI with a check for work a quote leaves out, and project rooms.</li><li>I built it alone, as product lead and engineer, with AI coding agents from Claude Code.</li><li>Each roadmap brief named the cheapest test that would kill the idea. A dated decision log was never rewritten.</li></ul></div></section>
+<section class="sec psec" style="--sc:var(--s-stopped)"><div class="wrap"><h2>What I tried</h2><p>Copying the estimation software estimators already used was easy. It could not compete without reliable drawing extraction, so I built the pre-bid workflow around it: the AI reads construction drawings and writes the list of work a bid has to price. An eval, a fixed set of test cases with a scoring sheet, tells you whether the AI feature works. I wrote the pass line before building.</p><ul><li>Around that sat the rest of the pre-bid workflow: project setup, a record of drawings, a subcontractor database with AI scoring, bid lists by distance from the site, requests for quotes (RFQs), quotes read by AI with a check for work a quote leaves out, and project rooms.</li><li>I built it alone, as product lead and engineer, with AI coding agents from Claude Code.</li><li>Each roadmap brief named the cheapest test that would kill the idea. A dated decision log was never rewritten.</li></ul></div></section>
 <section class="sec alt psec" style="--sc:var(--s-stopped)"><div class="wrap"><h2 id="stopped">Timeline and why I stopped</h2><ol class="vt"><li><time>Apr '26</time><p>Started solo, with Claude Code agents. Extraction got a scored eval.</p></li><li><time>2 May '26 to 7 Jun '26</time><p>Five scoring rounds on the first pipeline. Only one set reached 7.5.</p></li><li><time>12 May '26</time><p>A challenge review found that three sprints of prompt-only fixes had given no durable lift on supplier names and revision tags. It chose a structural fix: a fixed-rule reader that does not guess, beside the model.</p></li><li><time>25 Aug '26</time><p>The first pipeline was deleted. The rebuilt pipeline became the only extraction path in the live product.</p></li><li id="production-check"><time>26 Aug '26</time><p>The first live run of the rebuilt pipeline reported success with zero rows. The design partner had not used extraction.</p></li><li><time>3 Sep '26</time><p>The 95% recall line written into the redesign, per drawing set.</p></li><li><time>8 to 16 Sep '26</time><p>No measured set reached the 95% line.</p></li><li id="metric-change"><time>17 Sep '26</time><p>Verdict: the tested pipelines did not hold above 7.5 across drawing sets. The score stops being the success metric. A timed review by an estimator replaces it, with a kill line of under 50% of review time saved.</p></li><li class="end"><time>26 Sep '26</time><p>Stopped, before the timed review ran. I removed the deployments and backed up the database. The code is kept and the restart steps are written down.</p></li></ol>
 <p><strong>What limited it.</strong> The pilot ran with one design partner, a mid-market general contractor.</p><ul><li>On the hardest drawings the answer sat across several pages. A prompt could not add that context.</li><li>Two limits remained: no body of data to train on and a build larger than one person could carry.</li></ul></div></section>
-<section class="sec alt psec" style="--sc:var(--s-stopped)"><div class="wrap"><h2 id="questions">Questions I asked along the way</h2><ul class="qa"><li><time datetime="2026-05-26">26 May '26</time><h3>Do we name a price or is it "contact sales"?</h3><dl><dt>Option rejected</dt><dd>Publishing a Team price on the site, which the product review recommended.</dd><dt>What happened</dt><dd>The review's list of resolved decisions recorded "pricing tier: not a priority for now", so I deferred the decision.</dd></dl></li><li><time datetime="2026-08-23">23 Aug '26</time><h3>Does the reconcile pass move the wrong-division rate at all?</h3><dl><dt>Option rejected</dt><dd>A reconcile pass over the whole drawing set, with the largest model, on top of the first pipeline. I would drop it if the wrong-division rate (the share of rows filed under the wrong trade division) fell by less than 20% in relative terms.</dd><dt>What happened</dt><dd>The same day I weighed four options: swap the model, patch five defects, send the whole PDF in one call, or buy an off-the-shelf takeoff tool. I chose a rebuild that reads each page first and assembles rows afterward. The first pipeline was deleted, so the comparison never ran.</dd></dl></li><li><time datetime="2026-09-17">17 Sep '26</time><h3>Can the whole score ever hold above 7.5?</h3><dl><dt>Option rejected</dt><dd>One more scored round before showing the output to an estimator. A round graded by a model could not supply the number the product is judged on.</dd><dt>What happened</dt><dd>The answer was no. I replaced the score with an estimator's clock as the test.</dd></dl></li></ul></div></section>
+<section class="sec alt psec" style="--sc:var(--s-stopped)"><div class="wrap"><h2 id="questions">Questions I asked along the way</h2><ul class="qa"><li><time datetime="2026-05-26">26 May '26</time><h3>Do we name a price or is it "contact sales"?</h3><dl><dt>Option rejected</dt><dd>Publishing a Team price on the site, which the product review recommended.</dd><dt>What happened</dt><dd>The review's list of resolved decisions recorded "pricing tier: not a priority for now", so I deferred the decision.</dd></dl></li><li><time datetime="2026-08-23">23 Aug '26</time><h3>Does the reconcile pass move the wrong-division rate at all?</h3><dl><dt>Option rejected</dt><dd>A reconcile pass over the whole drawing set, with the largest model, on top of the first pipeline. I would drop it if the wrong-division rate (the share of rows filed under the wrong trade division) fell by less than 20% in relative terms.</dd><dt>What happened</dt><dd>The same day I weighed four options: swap the model, patch five defects, send the whole PDF in one call, or buy an off-the-shelf takeoff tool. I chose a rebuild that reads each page first and assembles rows afterward. The first pipeline was deleted, so the comparison never ran.</dd></dl></li><li><time datetime="2026-09-17">17 Sep '26</time><h3>Can the whole score ever hold above 7.5?</h3><dl><dt>Option rejected</dt><dd>One more scored round before showing the output to an estimator. A round graded by a model cannot show whether an estimator saves time.</dd><dt>What happened</dt><dd>The answer was no. I replaced the score with a test of an estimator's time.</dd></dl></li></ul></div></section>
 <section class="sec alt psec" style="--sc:var(--s-stopped)"><div class="wrap"><h2>What I took from it</h2><p class="tool-links">Tools it produced: <a href="../principles/cycle.html">The nine steps</a>, <a href="../toolkit/claude.html">Claude Code setup</a>, <a href="../toolkit/skills.html">Skills</a>, <a href="../toolkit/project-start.html">Project start</a></p><div class="took"><ul><li>I wrote the 95% recall line into the redesign in Sep '26, before it was built, so every round after it had a number to measure against. That is step 4 of the <a href="../principles/cycle.html">nine steps</a>.</li><li>A passing set of automated tests did not show what users would get. The live product needs a run from start to finish on real input, which is step 7, Check the work, of the <a href="../principles/cycle.html">nine steps</a> and rule 3 of <a href="../toolkit/claude.html">Claude Code setup</a>.</li><li>Three sprints of prompt-only fixes did not lift supplier names or revision tags, so in May '26 I chose a structural fix: a fixed-rule reader that does not guess, beside the model. The <a href="../toolkit/skills.html#product-sparring">product-sparring skill</a> now asks for the test first.</li></ul></div></div></section>
 <section aria-label="More projects" class="sec pn-sec"><div class="wrap"><nav aria-label="More projects" class="pn"><a class="pn-card prev" href="landmycv.html" style="--cc:var(--s-live)"><span class="dir">← Previous</span><span class="nm">LandMyCV</span></a><a class="btn" href="index.html">All projects</a></nav></div></section>
 </main>
