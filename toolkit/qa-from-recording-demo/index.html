@@ -1,12 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sprig sample QA page, an invented example - Daniel Cohen</title>
 <meta name="color-scheme" content="light">
-<meta name="description" content="A made-up sample of the page QA from a recording builds: invented app, invented findings, answers saved in your browser only.">
+<meta name="description" content="A sample of the page QA from a recording builds, for a made-up plant-watering app. Answers stay in your browser.">
+<title>QA decisions</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="mock-base.css">
 <link rel="stylesheet" href="mock-app.css">
-<style>:root{color-scheme:light}html{scroll-padding-top:130px!important}body>header{top:68px}nav#nav{top:121px;height:calc(100vh - 121px)}@media(max-width:520px){html{scroll-padding-top:160px!important}body>header{top:60px}}@media(max-width:860px){html{scroll-padding-top:160px!important}}</style>
 </head><body>
 <!-- demo-bar --><style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:700;font-display:swap;src:url("../../assets/fonts/source-serif-4-latin-700-normal.woff2") format("woff2")}
@@ -25,7 +24,7 @@ html{scroll-padding-top:72px}
 <!-- /demo-bar -->
 <header><b id="ttl"></b><span class="pg"><i id="bar"></i></span><span id="cnt"></span><button id="dl" type="button">Download answers</button><span id="save" role="status"></span></header>
 <div class="wrap"><nav id="nav" aria-label="Issues"></nav><main><div class="intro"><h1 id="h1"></h1>
-<p>Tap the design you want, then Confirm. A comment is enough on its own. Answers save by themselves, and nothing is built or filed before you confirm it here.</p>
+<p id="how"></p>
 <ul id="bul"></ul>
 <button class="big" id="all">Take the recommended option everywhere I have not answered</button></div><div id="list"></div><section id="fin" hidden><h2>Filed</h2><ul></ul></section></main></div>
 <dialog id="dlg" aria-label="Larger view"></dialog>
@@ -36,6 +35,7 @@ var QA=window.QA||{},ALL=window.ISSUES||[],MOCKS=window.MOCKS||{};
 var DONE=ALL.filter(function(i){return i.done}),ISSUES=ALL.filter(function(i){return !i.done});
 var URL_='answers.json',LS='qa-'+(QA.runId||'run'),A={},rev=0,timer,busy=false,again=false,loaded=false,offline=false,$=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+var ic=function(s){return esc(s).replace(/`(.+?)`/g,'<code>$1</code>')};
 var recOf=function(i){var r=(i.opts||[]).filter(function(o){return o.rec})[0];return r?r.k:''};
 var imgSrc=function(f){var p=f.indexOf('/')>=0?f:'shots/'+f;if(!/\.(jpe?g|png|webp|gif|svg)$/i.test(p))p+='.jpg';return (window.IMGS&&window.IMGS[p])||p};
 var phone=function(m){var f=MOCKS[m];return '<div class="ph"><div class="in">'+(f?f():'<div class="miss">Missing mock: '+esc(m)+'</div>')+'</div></div>'};
@@ -44,6 +44,8 @@ function md(t){var o='',ul=false,tb=false;String(t||'').split('\n').forEach(func
  if(l.slice(0,3)==='## ')o+='<h3>'+f(l.slice(3))+'</h3>';else if(l.slice(0,2)==='# ')o+='<h2>'+f(l.slice(2))+'</h2>';else if(l.slice(0,2)==='- '){if(!ul){o+='<ul>';ul=true}o+='<li>'+f(l.slice(2))+'</li>'}
  else if(l[0]==='|'){if(l.indexOf('---')>0)return;if(!tb){o+='<table>';tb=true}o+='<tr>'+l.split('|').slice(1,-1).map(function(c){return '<td>'+f(c.trim())+'</td>'}).join('')+'</tr>'}else if(l.trim())o+='<p>'+f(l)+'</p>'});return o+(ul?'</ul>':'')+(tb?'</table>':'')}
 
+function how(nosrv){$('how').textContent='Tap the design you want, then Confirm, or just leave a comment. Nothing is filed before you confirm it.'+(nosrv?' This copy has no save server: answers stay in this browser, and Download answers keeps a copy.':' Answers save by themselves.')}
+how(location.protocol==='file:'||!!QA.static);
 var head=(QA.app||'App')+' QA'+(QA.build?', '+QA.build:'');
 document.title=head;$('ttl').textContent=head;
 $('h1').textContent=ISSUES.length+(ISSUES.length===1?' issue':' issues')+(QA.date?' from your QA of '+QA.date:'');
@@ -57,12 +59,12 @@ $('list').innerHTML=ISSUES.map(function(i,ix){
  var shots=i.shots||[],opts=i.opts||[];
  var chips=(ix+1)+' of '+ISSUES.length+', '+esc(i.area||'')+(i.src==='found'?'<span class="chip">Found in the recording</span>':i.src==='you'?'<span class="chip">From your notes</span>':'')+(i.later?'<span class="chip low">Low value for its cost</span>':'');
  var pc='<div class="pc2'+(i.change?'':' one')+'"><div><h5>Problem</h5><p>'+esc(i.problem)+'</p></div>'+(i.change?'<div><h5>Change</h5><p>'+esc(i.change)+'</p></div>':'')+'</div>';
- var fx=i.fix?'<div class="pc2 fix"><div><h5>The fix, in plain English</h5><p>'+esc(i.fix.plain)+'</p></div><div><h5>The fix, technically</h5><p>'+esc(i.fix.tech)+'</p></div></div>':'';
+ var fx=i.fix?'<div class="pc2 fix"><div><h5>The fix, in plain English</h5><p>'+ic(i.fix.plain)+'</p></div><div><h5>The fix, technically</h5><p>'+ic(i.fix.tech)+'</p></div></div>':'';
  var dup=i.dup?'<p class="dup">Already open: <a href="'+esc(i.dup)+'" target="_blank" rel="noopener">'+esc(i.dup)+'</a></p>':'';
  var today='<div class="now"><div class="lab">Today</div>'+(shots.length?'<div class="phs">'+shots.map(function(s){return '<figure><img loading="lazy" src="'+esc(imgSrc(s[0]))+'" alt="'+esc(s[1])+'" data-img><figcaption>'+esc(s[1])+'</figcaption></figure>'}).join('')+'</div>':'<p class="noshot">The recording does not show this</p>')+'</div>';
  var optH=opts.map(function(o){var m=o.m||[];
   return '<div class="opt'+(m.length?'':' txt')+'" role="button" tabindex="0" aria-pressed="false" data-o="'+esc(o.k)+'"><div class="lab">'+esc(o.k)+'. '+esc(o.name)+(o.rec?' <span class="rec">Recommended</span>':'')+'</div>'+(m.length?'<div class="phs">'+m.map(phone).join('')+'</div>':'')+'<div class="cap"'+(m.length?' style="max-width:'+(m.length*262)+'px"':'')+'>'+esc(o.line)+'</div>'+(m.length?'<button class="zoom" data-z="'+esc(m.join(','))+'">See it larger</button>':'')+'</div>'}).join('');
- var strip=(opts.length||shots.length||!i.dup)?'<div class="strip">'+today+optH+'</div>':'';
+ var strip=(opts.length||shots.length||!i.dup)?'<p class="swipe">Swipe sideways for the options</p><div class="strip">'+today+optH+'</div>':'';
  return '<section id="'+esc(i.id)+'"><div class="meta">'+chips+'</div><h2>'+esc(i.title)+'</h2>'+pc+fx+dup+strip+
  (i.counter?'<p class="cnt2"><b>Strongest counter:</b> '+esc(i.counter)+'</p>':'')+
  '<div class="call"><button class="yes" data-s="confirmed">Confirm</button><button class="no" data-s="later">Not now</button><button class="no" data-s="drop">Drop it</button></div><textarea aria-label="Comment on: '+esc(i.title)+'" placeholder="Comment, or what you would rather see"></textarea>'+
@@ -84,11 +86,14 @@ function say(t,bad){$('save').textContent=t;$('save').className=bad?'bad':''}
 function local(){try{localStorage.setItem(LS,JSON.stringify(A))}catch(e){}}
 function queue(id){get(id).at=new Date().toISOString();local();paint();say(offline?'Kept in this browser':'Saving');clearTimeout(timer);timer=setTimeout(push,500)}
 function merge(o){Object.keys(o||{}).forEach(function(k){var v=o[k];if(k==='rev'||k==='savedAt'||!v||typeof v!=='object')return;if(!A[k]||(v.at||'')>(A[k].at||''))A[k]=v})}
-function noServer(){offline=true;say('No save server here. Answers stay in this browser. Use Download answers to keep a copy.')}
+function noServer(){offline=true;say('');how(true)}
 function down(e){if(location.protocol==='file:'||QA.static){noServer();return}say('Cannot reach the save server. Answers stay in this browser, trying again.',1);clearTimeout(timer);timer=setTimeout(e,5000)}
 function push(){if(offline)return;if(busy){again=true;return}if(!loaded){load();return}busy=true;var body=JSON.stringify(A);
- fetch(URL_,{method:'PUT',headers:{'Content-Type':'application/json','If-Match':String(rev)},body:body}).then(function(r){return r.json().then(function(j){busy=false;
-  if(r.status===409){rev=j.rev;merge(j.state);local();paint();return push()}if(!r.ok)throw new Error(j.error);rev=j.rev;say('Saved at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}));if(again){again=false;push()}})})
+ fetch(URL_,{method:'PUT',headers:{'Content-Type':'application/json','If-Match':String(rev)},body:body}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){busy=false;
+  if(r.status===409){rev=j.rev;merge(j.state);local();paint();return push()}
+  if(r.status>=400&&r.status<500){again=false;say('The save was refused (status '+r.status+')',1);return}
+  if(!r.ok){again=false;say('The server could not save (status '+r.status+'). Answers stay in this browser, trying again.',1);clearTimeout(timer);timer=setTimeout(push,5000);return}
+  rev=j.rev;say('Saved at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}));if(again){again=false;push()}})})
  .catch(function(){busy=false;down(push)})}
 function load(){if(location.protocol==='file:'||QA.static){noServer();return}fetch(URL_).then(function(r){if(!r.ok){var e=new Error('http');e.http=1;throw e}return r.json()}).then(function(j){loaded=true;rev=j.rev||0;merge(j);local();paint();
   var diff=Object.keys(A).some(function(k){return !j[k]||j[k].at!==A[k].at});if(diff)push();else say(rev?'All saved':'')})
@@ -104,9 +109,12 @@ $('list').addEventListener('click',function(e){var s=e.target.closest('section')
  var b=e.target.closest('[data-s]');if(b){a=get(id);a.status=a.status===b.dataset.s?'':b.dataset.s;if(a.status==='confirmed'&&!a.choice)a.choice=recOf(i);queue(id)}});
 $('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('opt')){e.preventDefault();e.target.click()}});
 $('list').addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){var id=e.target.closest('section').id;get(id).comment=e.target.value;queue(id)}});
-$('all').addEventListener('click',function(){var first='';ISSUES.forEach(function(i){var a=get(i.id),r=recOf(i);if(r&&!a.status&&!a.comment&&!a.choice){a.choice=r;a.status='confirmed';a.at=new Date().toISOString();first=first||i.id}});if(first)queue(first)});
+$('all').addEventListener('click',function(){var first='';ISSUES.forEach(function(i){var a=get(i.id),r=recOf(i);if(r&&!i.later&&!i.dup&&!a.status&&!a.comment&&!a.choice){a.choice=r;a.status='confirmed';a.at=new Date().toISOString();first=first||i.id}});if(first)queue(first)});
 $('dlg').addEventListener('click',function(){$('dlg').close()});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){document.querySelectorAll('nav a.on').forEach(function(a){a.classList.remove('on')});var l=document.querySelector('[data-n="'+x.target.id+'"]');if(l)l.classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('section').forEach(function(s){io.observe(s)})}
+function layout(){var sb=document.querySelector('.site-bar');document.documentElement.style.setProperty('--bar',(sb?sb.offsetHeight:0)+'px');
+ document.querySelectorAll('section .swipe').forEach(function(h){var st=h.nextElementSibling;h.classList.toggle('on',!!st&&st.scrollWidth>st.clientWidth+2)})}
+window.addEventListener('resize',layout);window.addEventListener('load',layout);layout();
 paint();load();
 })();
 </script></body></html>

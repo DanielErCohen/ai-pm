@@ -9,14 +9,14 @@
   window.MOCKS = {
     /* Adding a plant: how often to water */
     'o-species': function () {
-      return SB + BAR('Add a plant', 'Save') + '<div class="bd">' + F('Name', 'Kitchen Monstera') + F('Species', 'Monst', true) +
+      return SB + BAR('Add a plant', '') + '<div class="bd">' + F('Name', 'Kitchen Monstera') + F('Species', 'Monst', true) +
         '<div class="cd" style="padding:6px 14px"><div class="set">Monstera deliciosa</div><div class="set" style="color:var(--soft)">Monstera adansonii</div></div>' +
-        '<div class="cd" style="background:var(--pale);border-color:transparent"><b>Water every 7 days</b><p class="sm" style="margin-top:4px">Suggested for this species. You can change it.</p></div></div>';
+        '<div class="cd" style="background:var(--pale);border-color:transparent"><b>Water every 7 days</b><p class="sm" style="margin-top:4px">Suggested for this species. You can change it.</p></div><div class="b p" style="margin-top:auto">Save</div></div>';
     },
     'o-presets': function () {
-      return SB + BAR('Add a plant', 'Save') + '<div class="bd">' + F('Name', 'Kitchen Monstera') + F('Species (optional)', 'Monstera') +
+      return SB + BAR('Add a plant', '') + '<div class="bd">' + F('Name', 'Kitchen Monstera') + F('Species (optional)', 'Monstera') +
         '<h3 style="margin-top:6px">How thirsty is it?</h3><div class="seg"><div>Thirsty</div><div class="on">Average</div><div>Dry</div></div>' +
-        '<p class="sm">Average: water every 7 days, when the top of the soil feels dry. Change the number later in the plant\'s page.</p></div>';
+        '<p class="sm">Average: water every 7 days, when the top of the soil feels dry. Change the number later in the plant\'s page.</p><div class="b p" style="margin-top:auto">Save</div></div>';
     },
     'o-photo': function () {
       return SB + BAR('Add a plant', '') + '<div class="bd">' +
@@ -53,7 +53,7 @@
       return SB + '<div class="bd" style="gap:12px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">9:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, Kitchen</b><span>Monstera and Basil are due</span></div><small>now</small></div><div class="nt"><div class="ap"></div><div><b>Sprig, Hall</b><span>Fern is due</span></div><small>now</small></div></div>';
     },
     'o-digest': function () {
-      return SB + '<div class="bd" style="gap:16px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">8:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, your week</b><span>Mon: Monstera. Tue: Fern, Basil. Thu: Monstera. Tap to open the plan.</span></div><small>now</small></div></div>';
+      return SB + '<div class="bd" style="gap:16px;background:linear-gradient(#c9dcc4,#e9f0e4)"><div class="clk">8:00</div><div class="nt"><div class="ap"></div><div><b>Sprig, your week</b><span>Today: Fern, Basil, Monstera. In 3 days: Peace lily. Tap to open the plan.</span></div><small>now</small></div></div>';
     },
     /* Settings: reminder row */
     'o-rows': function () {

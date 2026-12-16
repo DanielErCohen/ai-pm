@@ -2,20 +2,20 @@
    Put app fonts, colours and extra component classes in mock-app.css (loaded after this file, may be missing).
    Override the --ph-* variables on .ph there. A mock is drawn inside a 390 x 800 phone, scaled by --s. */
 :root{--s:.62;--bg:#fff;--fg:#14213a;--mut:#56637a;--hair:#e3e8f0;--wash:#f5f7fb;--blue:#1f56b3;--ok:#1c6b43;--okbg:#e5f4eb}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--hair);display:flex;gap:18px;align-items:center;padding:11px 26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar,0px) + 74px)!important}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:var(--bar,0px);z-index:50;background:#fff;border-bottom:1px solid var(--hair);display:flex;gap:18px;align-items:center;padding:11px 26px}
 header b{font-size:17px;white-space:nowrap}header .pg{flex:1;max-width:260px;height:7px;border-radius:9px;background:var(--hair);overflow:hidden}header .pg i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
 #cnt{color:var(--mut);white-space:nowrap}#dl{font:inherit;font-size:14px;border:1.5px solid #b9c4d4;background:#fff;color:var(--fg);border-radius:9px;padding:5px 11px;cursor:pointer;white-space:nowrap}#dl:hover{border-color:#6f84a5}
 #save{margin-left:auto;color:var(--mut);font-size:14px;text-align:right}#save.bad{color:#a3261d;font-weight:600}
-.wrap{display:grid;grid-template-columns:268px minmax(0,1fr)}nav{position:sticky;top:53px;align-self:start;height:calc(100vh - 53px);overflow:auto;padding:22px 12px 40px 22px;border-right:1px solid var(--hair);font-size:14.5px}
+.wrap{display:grid;grid-template-columns:268px minmax(0,1fr)}nav{position:sticky;top:calc(var(--bar,0px) + 53px);align-self:start;height:calc(100vh - var(--bar,0px) - 53px);overflow:auto;padding:22px 12px 40px 22px;border-right:1px solid var(--hair);font-size:14.5px}
 nav h4{margin:18px 8px 5px;font-size:13px;color:var(--mut);font-weight:600}nav h4:first-child{margin-top:0}nav a{display:flex;gap:9px;padding:6px 8px;border-radius:8px;color:inherit;text-decoration:none;line-height:1.35}nav a:hover,nav a.on{background:var(--wash)}nav a span{flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #b9c4d4;margin-top:1px;font-size:12px;display:grid;place-items:center;color:#fff}
 nav a.yes span{background:var(--ok);border-color:var(--ok)}nav a.no span{background:#8793a6;border-color:#8793a6}
 main{padding:30px 34px 120px;min-width:0}.intro{max-width:760px;margin-bottom:12px}.intro h1{font-size:29px;line-height:1.2;margin:0 0 10px;letter-spacing:-.015em}.intro ul{margin:8px 0 18px;padding-left:20px}.intro li{margin:4px 0}
 section{padding:38px 0 40px;border-top:1px solid var(--hair)}section h2{font-size:24px;line-height:1.25;margin:4px 0 12px;letter-spacing:-.01em;max-width:820px}.meta{font-size:14px;color:var(--mut)}
 .chip{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:20px;background:var(--wash);border:1px solid var(--hair);font-size:12.5px;color:var(--mut)}.chip.low{background:#fff4e0;border-color:#f0dcb4;color:#7a5410}
-.pc2{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1000px;margin-bottom:22px}.pc2.one{grid-template-columns:1fr;max-width:820px}.pc2 h5{margin:0 0 3px;font-size:14px;color:var(--mut);font-weight:600}.pc2 p{margin:0}
+.pc2{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1000px;margin-bottom:22px}.pc2.one{grid-template-columns:1fr;max-width:820px}.pc2 h5{margin:0 0 3px;font-size:14px;color:var(--mut);font-weight:600}.pc2 p{margin:0}.pc2 code{background:#fff;padding:1px 4px;border-radius:4px;font-size:13.5px;overflow-wrap:anywhere}
 .pc2.fix{background:var(--wash);border-radius:14px;padding:14px 18px}.dup{margin:0 0 16px;padding:10px 14px;border-radius:11px;background:var(--wash);max-width:820px;overflow-wrap:anywhere}.dup a{color:var(--blue)}
-.strip{display:flex;gap:22px;overflow-x:auto;padding:12px 10px 18px;margin:0 -10px;align-items:stretch}
+.swipe{display:none;margin:0;font-size:13.5px;color:var(--mut)}.strip{display:flex;gap:22px;overflow-x:auto;padding:12px 10px 18px;margin:0 -10px;align-items:stretch}
 .now,.opt{flex:none;border-radius:18px;padding:14px 16px 16px;display:flex;flex-direction:column}.now{background:var(--wash)}.noshot{margin:0;max-width:220px;color:var(--mut);font-size:15px}
 .opt{border:2px solid var(--hair);cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;transition:border-color .15s}.opt.txt{width:300px}.opt:hover{border-color:#9fb4d6}.opt.pick{border-color:var(--ok);background:var(--okbg)}
 .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #7aa5ea;outline-offset:2px}
@@ -32,6 +32,10 @@ dialog{border:0;background:none;padding:20px;max-width:100vw;max-height:100vh;ov
 /* touch targets: every button, summary and nav link is at least 44px high */
 #dl{min-height:44px}.zoom{min-height:44px}summary{min-height:44px;display:flex;align-items:center}nav a{min-height:44px;align-items:center}
 @media(max-width:860px){.wrap{display:block}nav{display:none}main{padding:20px 16px 90px}header{padding:10px 16px;gap:10px;flex-wrap:wrap}header .pg{display:none}header b,#cnt{font-size:15px}#save{font-size:12.5px;line-height:1.3;margin-left:0;flex-basis:100%;text-align:left}.pc2{grid-template-columns:1fr;gap:12px}:root{--s:.66}.strip{scroll-snap-type:x proximity}.now,.opt{scroll-snap-align:center}.opt.txt{width:260px}dialog .phs{--s:.86}.call button{flex:1 1 40%}}
+
+@media(max-width:860px){.swipe.on{display:block;margin-top:2px}}
+/* phones: the header is one compact row, the counter and Download answers; a save error drops below it */
+@media(max-width:640px){html{scroll-padding-top:calc(var(--bar,0px) + 66px)!important}header{flex-wrap:nowrap;padding:5px 12px;gap:10px}header b,header .pg{display:none}#cnt{flex:1;font-size:15px}#dl{margin-left:auto}#save{display:none}#save.bad{display:block;position:absolute;left:0;right:0;top:100%;margin:0;padding:6px 12px;background:#fff;border-bottom:1px solid var(--hair);font-size:13px;line-height:1.3;text-align:left}}
 
 /* Phone frame. Defaults are neutral; mock-app.css overrides the variables. */
 .ph{--page:#f4f5f7;--surface:#fff;--sunken:#e9ecf1;--ink:#16202e;--soft:#475469;--line:#d6dbe4;--edge:#6b778a;--accent:#2f6fed;--accent-ink:#fff;--pale:#e3ecfd;--fill:#fff3d1;--good:#2d7650;--bad:#b3261e;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
