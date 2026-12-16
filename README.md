@@ -19,7 +19,7 @@ Run it in this folder and open http://localhost:8000.
 
 ## Artifact previews
 
-All eleven toolkit pages use the shared preview and copy pattern. Nine download an editable pack. Project start and Work task board link to their own repositories on GitHub. [ARTIFACTS.md](ARTIFACTS.md) explains how to add an artifact, keep its source and agent guidelines aligned, build the packs and verify publication.
+All twelve toolkit pages use the shared preview and copy pattern. Nine download an editable pack. Project start and Work task board link to their own repositories on GitHub, and QA from a recording links to its folder in how-i-work. [ARTIFACTS.md](ARTIFACTS.md) explains how to add an artifact, keep its source and agent guidelines aligned, build the packs and verify publication.
 
 ## Where the skills come from
 

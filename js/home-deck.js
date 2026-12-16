@@ -9,6 +9,7 @@
     ['skills', 'Recipient-panel skill', 'Get your draft challenged', 'Simulated readers list their objections to your doc before the real ones see it.', 'Claude Code, or one chat per reader', 'toolkit/skills.html#start-readers'],
     ['method', 'Decision record', 'Record a decision', 'Write down a decision, its evidence and the test that would change it, so you can check it later.', 'Any document or chat', 'toolkit/decision-record.html#start'],
     ['routines', 'Work task board', 'Get each decision prepared', 'Claude reads your notes, mail and chat and prepares each decision for your yes.', 'Claude Code', 'toolkit/work-task-board.html#start'],
+    ['skills', 'QA from a recording', 'Turn a recording into issues', 'Your screen recording and notes become one page of issues with drawn fixes, then GitHub issues.', 'Claude Code', 'toolkit/qa-from-recording.html#start'],
     ['skills', 'Voice skill', 'Write in your own voice', 'Rules taken from your own writing, so a draft sounds like you before you edit it.', 'Any chat or Claude Code', 'toolkit/skills.html#voice'],
     ['setup', 'Project start', 'Start a project with an owner', 'Claude interviews you and writes down who decides, what waits on you and when to stop.', 'Any chat or Claude Code', 'toolkit/project-start.html#start'],
     ['career', 'Meeting review', 'Run better meetings', 'Find the habits to change in how you run meetings, from your own transcripts.', 'Any chat or Claude Code', 'toolkit/meeting-review.html#start'],

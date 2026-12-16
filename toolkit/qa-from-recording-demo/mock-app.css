@@ -1,0 +1,22 @@
+/* Look of the invented sample app, Sprig: soft greens, rounded cards. */
+.ph{--page:#f3f6ef;--surface:#fff;--sunken:#e6ece1;--ink:#1c2b21;--soft:#4d5f52;--line:#d3dccd;--accent:#2f7a4b;--accent-ink:#fff;--pale:#dcebd9;--bad:#a8321f}
+.ph .pl{display:flex;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.ph .pl b{display:block;font-size:17px;line-height:1.2}.ph .pl small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.ph .pic{width:46px;height:46px;border-radius:50%;background:var(--pale);flex:none;display:grid;place-items:center}
+.ph .pic:after{content:"";width:18px;height:25px;background:var(--accent);border-radius:0 100% 0 100%;transform:rotate(-12deg)}
+.ph .due{margin-left:auto;flex:none;font-size:13px;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--pale);white-space:nowrap}
+.ph .due.late{background:#f6ddd6;color:var(--bad)}
+.ph .fld{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;flex:none}
+.ph .fld small{display:block;color:var(--soft);font-size:12.5px}.ph .fld span{font-size:17px;display:block;line-height:1.3}
+.ph .fld.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--pale)}
+.ph .kb{flex:none;height:262px;background:#cdd3d0;padding:10px 6px;display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:42px;gap:7px 5px;align-content:start;position:relative;z-index:6}
+.ph .kb i{background:#fff;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.ph .grn{color:var(--accent);font-weight:700}
+.ph .hd{font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;margin:4px 2px -4px}
+.ph .nt{background:var(--surface);border-radius:20px;padding:12px 14px;box-shadow:0 6px 20px -8px rgba(28,43,33,.35);display:flex;gap:12px;align-items:flex-start}
+.ph .nt .ap{width:38px;height:38px;border-radius:10px;background:var(--accent);flex:none}
+.ph .nt b{display:block;font-size:15px}.ph .nt span{font-size:15px;color:var(--soft);display:block;line-height:1.3}.ph .nt small{margin-left:auto;font-size:12.5px;color:var(--soft)}
+.ph .lock{background:linear-gradient(#c9dcc4,#e9f0e4)}
+.ph .clk{font-size:60px;font-weight:300;text-align:center;line-height:1;margin-top:34px}
+.ph .tm{margin-left:auto;font-weight:700;background:var(--sunken);border-radius:10px;padding:6px 12px;font-size:17px}
+.ph .hint{font-size:13px;color:var(--soft)}
