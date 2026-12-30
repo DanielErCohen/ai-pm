@@ -1,0 +1,11 @@
+# GitHub Pages builds the site with Jekyll only to leave these working files out of it.
+# The pages have no front matter, so they are copied unchanged.
+exclude:
+  - tools
+  - ARTIFACTS.md
+  - DESIGN.md
+  - NOTICE.md
+  - README.md
+# Keeps the downloadable .md files as they are.
+optional_front_matter:
+  enabled: false

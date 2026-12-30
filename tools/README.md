@@ -1,6 +1,6 @@
 # Site tools
 
-Six scripts for checking the site, building the skill zips and framing the demos. Run each from this repository's root folder. The site itself has no build step.
+Seven scripts for checking the site, building the skill zips, framing the demos and writing the page policy. Run each from this repository's root folder. The pages have no build step of their own.
 
 ## linkcheck.py
 
@@ -39,4 +39,13 @@ Puts the site's top bar on a demo page: the brand on the left and a "Back to" bu
 ```bash
 python3 tools/demo-bar.py toolkit/work-task-board-demo/index.html ../work-task-board.html "Work task board"
 python3 tools/demo-bar.py personal/movie-night-demo/index.html ../index.html#movie-night "Fun stuff"
+```
+
+## csp.py
+
+Writes the content security policy and referrer meta tags into every page. Inline scripts are allowed by their SHA-256, so run it after changing a demo's script, including after `demo-bar.py` or a demo rebuild.
+
+```bash
+python3 tools/csp.py
+python3 tools/csp.py --check
 ```
